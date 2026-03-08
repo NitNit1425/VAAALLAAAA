@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Book a Slot — Nassaa Uth Hub | Best Gaming in Besant Nagar, Chennai</title>
+<!-- SEO Meta Tags -->
+<meta name="description" content="Book your gaming slot at Nassaa Uth Hub, Besant Nagar Chennai. Instant confirmation for Bowling, VR, Arcade, Laser Tag and more. Open 10AM–11PM daily.">
+<meta name="keywords" content="gaming booking Chennai, Nassaa Uth Hub, bowling Besant Nagar, VR gaming Chennai, gaming arena booking">
+<meta property="og:title" content="Book a Slot — Nassaa Uth Hub | Gaming Arena Chennai">
+<meta property="og:description" content="Reserve your gaming slot instantly. Bowling, VR, Arcade & more at Besant Nagar, Chennai.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://nassaauthhub.in/booking">
+<link rel="canonical" href="https://nassaauthhub.in/booking">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Rajdhani:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<!-- Supabase CDN -->
+<script>/* Supabase loaded dynamically below */</script>
+<style>
+:root{--neon-blue:#00d4ff;--neon-purple:#b200ff;--neon-pink:#ff0099;--neon-green:#00ff88;--gold:#ffd700;--bg-deep:#030508;--bg-dark:#060c14;}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg-deep);color:#e0f4ff;font-family:'Rajdhani',sans-serif;overflow-x:hidden;cursor:none;}
+#cursor{position:fixed;width:20px;height:20px;border:2px solid var(--neon-blue);border-radius:50%;pointer-events:none;z-index:99999;transform:translate(-50%,-50%);transition:width .15s,height .15s,border-color .15s;mix-blend-mode:screen;}
+#cursor-dot{position:fixed;width:5px;height:5px;background:var(--neon-blue);border-radius:50%;pointer-events:none;z-index:99999;transform:translate(-50%,-50%);}
+#particle-canvas{position:fixed;inset:0;z-index:0;pointer-events:none;}
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;display:flex;align-items:center;justify-content:space-between;padding:1.1rem 4%;backdrop-filter:blur(20px);background:rgba(3,5,8,.85);border-bottom:1px solid rgba(0,212,255,.1);transition:all .4s;}
+nav.scrolled{padding:.8rem 4%;box-shadow:0 4px 40px rgba(0,0,0,.5);}
+.nav-logo{font-family:'Orbitron',monospace;font-weight:900;font-size:1.05rem;letter-spacing:.12em;background:linear-gradient(135deg,var(--neon-blue),var(--neon-purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;cursor:pointer;text-decoration:none;}
+.nav-links{display:flex;gap:2rem;list-style:none;}
+.nav-links a{font-family:'Rajdhani',sans-serif;font-weight:600;font-size:.88rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(224,244,255,.55);text-decoration:none;transition:color .3s;position:relative;padding-bottom:2px;}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:1px;background:var(--neon-blue);transition:width .3s;}
+.nav-links a:hover,.nav-links a.active{color:var(--neon-blue);}
+.nav-links a:hover::after,.nav-links a.active::after{width:100%;}
+.nav-right{display:flex;align-items:center;gap:1rem;}
+.nav-cta{padding:.5rem 1.4rem;border:1px solid var(--neon-blue);border-radius:4px;background:transparent;color:var(--neon-blue);font-family:'Orbitron',monospace;font-size:.72rem;font-weight:700;letter-spacing:.1em;cursor:pointer;transition:all .3s;text-decoration:none;display:inline-block;position:relative;overflow:hidden;}
+.nav-cta::before{content:'';position:absolute;inset:0;background:var(--neon-blue);transform:translateX(-105%);transition:transform .3s;z-index:-1;}
+.nav-cta:hover{color:#000;}.nav-cta:hover::before{transform:translateX(0);}
+.nav-hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;}
+.nav-hamburger span{width:24px;height:2px;background:var(--neon-blue);border-radius:2px;}
+.mobile-nav{display:none;position:fixed;top:64px;left:0;right:0;z-index:999;background:rgba(3,5,8,.97);backdrop-filter:blur(20px);border-bottom:1px solid rgba(0,212,255,.15);padding:1.5rem 6%;flex-direction:column;gap:1.2rem;}
+.mobile-nav.open{display:flex;}
+.mobile-nav a{font-family:'Rajdhani',sans-serif;font-weight:600;font-size:1.1rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(224,244,255,.7);text-decoration:none;padding:.5rem 0;border-bottom:1px solid rgba(0,212,255,.08);}
+.page-main{padding:9rem 6% 6rem;max-width:1300px;margin:0 auto;position:relative;z-index:1;}
+.page-hero-tag{display:inline-block;font-family:'Share Tech Mono',monospace;font-size:.75rem;letter-spacing:.35em;text-transform:uppercase;color:var(--neon-blue);border:1px solid rgba(0,212,255,.3);padding:.3rem .9rem;border-radius:2px;margin-bottom:1rem;}
+.page-hero-title{font-family:'Orbitron',monospace;font-weight:900;font-size:clamp(2.5rem,6vw,4.5rem);line-height:.95;margin-bottom:1rem;}
+.grad-text{background:linear-gradient(135deg,var(--neon-blue),var(--neon-purple),var(--neon-pink));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.booking-layout{display:grid;grid-template-columns:1fr 1.3fr;gap:4rem;align-items:start;margin-top:4rem;}
+.booking-info-block{position:sticky;top:7rem;}
+.booking-feature{display:flex;align-items:flex-start;gap:1rem;margin-bottom:1.8rem;opacity:0;transform:translateX(-20px);transition:all .6s cubic-bezier(.4,0,.2,1);}
+.booking-feature.visible{opacity:1;transform:translateX(0);}
+.booking-feature-icon{width:44px;height:44px;border-radius:8px;flex-shrink:0;background:rgba(0,212,255,.08);border:1px solid rgba(0,212,255,.2);display:flex;align-items:center;justify-content:center;font-size:1.3rem;transition:all .3s;}
+.booking-feature:hover .booking-feature-icon{background:rgba(0,212,255,.16);border-color:var(--neon-blue);transform:scale(1.1);}
+.booking-feature-text h4{font-family:'Orbitron',monospace;font-size:.85rem;font-weight:700;color:#fff;margin-bottom:.25rem;}
+.booking-feature-text p{font-size:.9rem;color:rgba(200,230,255,.5);line-height:1.5;}
+.booking-panel{background:rgba(0,10,25,.7);border:1px solid rgba(0,212,255,.2);border-radius:18px;padding:2.8rem;backdrop-filter:blur(24px);box-shadow:0 0 80px rgba(0,100,200,.12);position:relative;overflow:hidden;}
+.booking-panel::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--neon-blue),var(--neon-purple),transparent);}
+.progress-wrap{margin-bottom:2rem;}
+.progress-steps{display:flex;justify-content:space-between;margin-bottom:.8rem;position:relative;}
+.progress-steps::before{content:'';position:absolute;top:50%;left:0;right:0;height:1px;background:rgba(0,212,255,.1);transform:translateY(-50%);z-index:0;}
+.progress-step{display:flex;flex-direction:column;align-items:center;gap:.4rem;position:relative;z-index:1;}
+.progress-step-dot{width:34px;height:34px;border-radius:50%;border:2px solid rgba(0,212,255,.2);background:rgba(3,8,20,1);display:flex;align-items:center;justify-content:center;font-family:'Orbitron',monospace;font-size:.7rem;font-weight:700;color:rgba(200,230,255,.3);transition:all .4s cubic-bezier(.4,0,.2,1);}
+.progress-step.active .progress-step-dot{border-color:var(--neon-blue);color:var(--neon-blue);box-shadow:0 0 20px rgba(0,212,255,.4);}
+.progress-step.done .progress-step-dot{border-color:var(--neon-green);background:rgba(0,255,136,.1);color:var(--neon-green);}
+.progress-step-label{font-family:'Share Tech Mono',monospace;font-size:.65rem;letter-spacing:.1em;color:rgba(200,230,255,.3);text-transform:uppercase;transition:color .4s;}
+.progress-step.active .progress-step-label{color:var(--neon-blue);}
+.progress-step.done .progress-step-label{color:var(--neon-green);}
+.progress-bar-track{height:3px;background:rgba(0,212,255,.1);border-radius:2px;overflow:hidden;}
+.progress-bar-fill{height:100%;border-radius:2px;background:linear-gradient(90deg,var(--neon-blue),var(--neon-purple));box-shadow:0 0 10px var(--neon-blue);transition:width .6s cubic-bezier(.4,0,.2,1);}
+.booking-step{display:none;}
+.booking-step.active{display:block;animation:stepIn .4s cubic-bezier(.23,1,.32,1);}
+@keyframes stepIn{from{opacity:0;transform:translateX(20px);}to{opacity:1;transform:translateX(0);}}
+.form-row{margin-bottom:1.4rem;}
+.form-label{display:block;font-family:'Rajdhani',sans-serif;font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(200,230,255,.5);margin-bottom:.5rem;}
+.form-input,.form-select{width:100%;padding:.8rem 1rem;border-radius:8px;background:rgba(0,212,255,.05);border:1px solid rgba(0,212,255,.18);color:#e0f4ff;font-family:'Rajdhani',sans-serif;font-size:1rem;outline:none;transition:all .3s;-webkit-appearance:none;appearance:none;}
+.form-input:focus,.form-select:focus{border-color:var(--neon-blue);box-shadow:0 0 0 3px rgba(0,212,255,.12);background:rgba(0,212,255,.09);}
+.form-select option{background:#060c14;color:#e0f4ff;}
+.game-selector-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:.8rem;margin-top:.6rem;}
+.game-select-card{padding:1rem;border-radius:10px;border:1px solid rgba(0,212,255,.15);background:rgba(0,212,255,.04);cursor:pointer;transition:all .3s cubic-bezier(.4,0,.2,1);display:flex;align-items:center;gap:.8rem;}
+.game-select-card:hover{border-color:rgba(0,212,255,.4);background:rgba(0,212,255,.1);transform:translateY(-2px);}
+.game-select-card.selected{border-color:var(--neon-blue);background:rgba(0,212,255,.18);box-shadow:0 0 20px rgba(0,212,255,.2);}
+.game-select-icon{font-size:1.8rem;flex-shrink:0;}
+.game-select-name{font-family:'Orbitron',monospace;font-size:.75rem;font-weight:700;color:#fff;margin-bottom:.15rem;}
+.game-select-price{font-size:.75rem;color:var(--neon-green);font-family:'Share Tech Mono',monospace;}
+.slots-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;margin-top:.6rem;}
+.slot-btn{padding:.65rem .4rem;border-radius:8px;font-family:'Share Tech Mono',monospace;font-size:.72rem;text-align:center;cursor:pointer;border:1px solid rgba(0,212,255,.22);background:rgba(0,212,255,.04);color:rgba(200,230,255,.6);transition:all .25s cubic-bezier(.4,0,.2,1);user-select:none;position:relative;overflow:hidden;}
+.slot-btn:hover:not(.full){border-color:var(--neon-blue);color:var(--neon-blue);background:rgba(0,212,255,.12);transform:scale(1.04);}
+.slot-btn.selected{border-color:var(--neon-blue);background:rgba(0,212,255,.22);color:#fff;box-shadow:0 0 16px rgba(0,212,255,.4);transform:scale(1.04);}
+.slot-btn.full{border-color:rgba(255,0,153,.18);color:rgba(255,0,153,.35);cursor:not-allowed;background:rgba(255,0,153,.03);}
+.slot-availability{font-size:.55rem;display:block;margin-top:.15rem;opacity:.7;}
+.form-nav{display:flex;gap:1rem;margin-top:2rem;}
+.btn-primary{padding:.85rem 2rem;border-radius:6px;background:linear-gradient(135deg,var(--neon-blue),var(--neon-purple));color:#fff;font-family:'Orbitron',monospace;font-size:.78rem;font-weight:700;letter-spacing:.12em;border:none;cursor:pointer;transition:all .35s cubic-bezier(.4,0,.2,1);flex:1;position:relative;overflow:hidden;}
+.btn-primary:hover:not(:disabled){transform:translateY(-3px);box-shadow:0 10px 35px rgba(0,212,255,.45);}
+.btn-primary:disabled{opacity:.5;cursor:not-allowed;}
+.btn-secondary{padding:.85rem 1.6rem;border-radius:6px;border:1px solid rgba(0,212,255,.4);background:rgba(0,212,255,.05);color:var(--neon-blue);font-family:'Orbitron',monospace;font-size:.78rem;font-weight:700;letter-spacing:.12em;cursor:pointer;transition:all .3s;}
+.btn-secondary:hover{background:rgba(0,212,255,.15);border-color:var(--neon-blue);}
+.booking-summary{background:rgba(0,212,255,.04);border:1px solid rgba(0,212,255,.12);border-radius:10px;padding:1.2rem;margin-bottom:1.4rem;}
+.summary-row{display:flex;justify-content:space-between;align-items:center;padding:.5rem 0;border-bottom:1px solid rgba(0,212,255,.06);font-size:.9rem;}
+.summary-row:last-child{border-bottom:none;font-size:1rem;font-weight:700;color:#fff;}
+.summary-label{color:rgba(200,230,255,.5);}
+.summary-value{color:var(--neon-blue);font-family:'Share Tech Mono',monospace;}
+.summary-total{background:linear-gradient(135deg,var(--neon-green),var(--neon-blue));-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-family:'Orbitron',monospace;font-size:1.2rem;}
+.confirm-success{text-align:center;padding:2rem 1rem;animation:fadeUp .6s ease;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px);}to{opacity:1;transform:translateY(0);}}
+.success-icon{font-size:4.5rem;margin-bottom:1.2rem;animation:bounceIn .5s cubic-bezier(.23,1,.32,1);}
+@keyframes bounceIn{0%{transform:scale(0);}60%{transform:scale(1.2);}100%{transform:scale(1);}}
+.success-title{font-family:'Orbitron',monospace;font-size:1.4rem;font-weight:900;background:linear-gradient(135deg,var(--neon-blue),var(--neon-purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:.8rem;}
+.success-sub{color:rgba(200,230,255,.6);font-size:.95rem;line-height:1.7;margin-bottom:1.5rem;}
+.booking-id-box{background:rgba(0,255,136,.05);border:1px solid rgba(0,255,136,.2);border-radius:8px;padding:1.2rem;font-family:'Share Tech Mono',monospace;font-size:.85rem;color:var(--neon-green);letter-spacing:.15em;margin-bottom:1.5rem;}
+
+/* Loading spinner */
+.spinner{width:18px;height:18px;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;display:inline-block;margin-right:.5rem;vertical-align:middle;}
+@keyframes spin{to{transform:rotate(360deg);}}
+
+/* Supabase Status Banner */
+#db-status{position:fixed;top:70px;left:50%;transform:translateX(-50%);z-index:2000;padding:.5rem 1.5rem;border-radius:20px;font-family:'Share Tech Mono',monospace;font-size:.72rem;letter-spacing:.1em;display:none;animation:slideDown .4s ease;}
+#db-status.live{background:rgba(0,255,136,.12);border:1px solid rgba(0,255,136,.3);color:var(--neon-green);display:block;}
+#db-status.demo{background:rgba(255,215,0,.1);border:1px solid rgba(255,215,0,.3);color:var(--gold);display:block;}
+@keyframes slideDown{from{top:60px;opacity:0;}to{top:70px;opacity:1;}}
+
+/* Whatsapp notification visual */
+.whatsapp-notif{background:rgba(0,255,136,.06);border:1px solid rgba(0,255,136,.2);border-radius:10px;padding:1rem 1.2rem;margin-top:1rem;display:flex;align-items:center;gap:.8rem;font-size:.85rem;color:rgba(200,230,255,.6);}
+.whatsapp-notif .wa-icon{font-size:1.5rem;flex-shrink:0;}
+
+.neon-divider{width:100%;height:1px;background:linear-gradient(90deg,transparent,var(--neon-blue),var(--neon-purple),var(--neon-pink),transparent);opacity:.3;}
+footer{padding:2.5rem 6%;border-top:1px solid rgba(0,212,255,.1);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;background:rgba(0,0,0,.4);}
+.footer-logo{font-family:'Orbitron',monospace;font-weight:900;font-size:.95rem;letter-spacing:.12em;background:linear-gradient(135deg,var(--neon-blue),var(--neon-purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.footer-copy{font-size:.8rem;color:rgba(200,230,255,.25);}
+.footer-links{display:flex;gap:1.5rem;}
+.footer-links a{font-size:.78rem;color:rgba(200,230,255,.3);text-decoration:none;transition:color .3s;}
+.footer-links a:hover{color:var(--neon-blue);}
+#chat-bubble{position:fixed;bottom:2rem;right:2rem;z-index:2000;width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,var(--neon-blue),var(--neon-purple));display:flex;align-items:center;justify-content:center;font-size:1.4rem;cursor:pointer;animation:chatPulse 3s ease-in-out infinite;transition:transform .3s;}
+@keyframes chatPulse{0%,100%{box-shadow:0 0 30px rgba(0,212,255,.5);}50%{box-shadow:0 0 50px rgba(178,0,255,.6);}}
+#chat-bubble:hover{transform:scale(1.12);}
+#chat-window{position:fixed;bottom:5.5rem;right:2rem;z-index:2000;width:320px;border-radius:16px;background:rgba(3,8,20,.97);border:1px solid rgba(0,212,255,.25);backdrop-filter:blur(20px);box-shadow:0 20px 60px rgba(0,0,0,.5);display:none;flex-direction:column;overflow:hidden;}
+#chat-window.open{display:flex;animation:chatOpen .3s cubic-bezier(.23,1,.32,1);}
+@keyframes chatOpen{from{opacity:0;transform:scale(.85) translateY(20px);}to{opacity:1;transform:scale(1) translateY(0);}}
+.chat-header{padding:1rem 1.2rem;border-bottom:1px solid rgba(0,212,255,.1);display:flex;align-items:center;gap:.8rem;}
+.chat-avatar{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--neon-blue),var(--neon-purple));display:flex;align-items:center;justify-content:center;font-size:1rem;}
+.chat-title{font-family:'Orbitron',monospace;font-size:.8rem;font-weight:700;color:#fff;}
+.chat-status{font-size:.7rem;color:var(--neon-green);display:flex;align-items:center;gap:.3rem;}
+.chat-status::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--neon-green);display:inline-block;animation:sp 2s infinite;}
+@keyframes sp{0%,100%{opacity:1;}50%{opacity:.3;}}
+#chat-messages{flex:1;padding:1rem;overflow-y:auto;max-height:280px;display:flex;flex-direction:column;gap:.8rem;}
+.msg{max-width:85%;}
+.msg-bot{background:rgba(0,212,255,.08);border:1px solid rgba(0,212,255,.15);border-radius:0 10px 10px 10px;padding:.65rem .9rem;font-size:.85rem;line-height:1.5;align-self:flex-start;}
+.msg-user{background:linear-gradient(135deg,rgba(0,212,255,.2),rgba(178,0,255,.15));border:1px solid rgba(0,212,255,.2);border-radius:10px 0 10px 10px;padding:.65rem .9rem;font-size:.85rem;align-self:flex-end;}
+.typing{display:flex;gap:4px;align-items:center;padding:.65rem .9rem;background:rgba(0,212,255,.08);border-radius:0 10px 10px 10px;align-self:flex-start;}
+.typing span{width:7px;height:7px;border-radius:50%;background:var(--neon-blue);animation:td 1.2s infinite;}
+.typing span:nth-child(2){animation-delay:.2s;}.typing span:nth-child(3){animation-delay:.4s;}
+@keyframes td{0%,80%,100%{transform:scale(.8);opacity:.3;}40%{transform:scale(1);opacity:1;}}
+.chat-input-row{padding:.8rem;border-top:1px solid rgba(0,212,255,.1);display:flex;gap:.6rem;}
+.chat-input{flex:1;padding:.55rem .8rem;border-radius:6px;background:rgba(0,212,255,.06);border:1px solid rgba(0,212,255,.2);color:#e0f4ff;font-family:'Rajdhani',sans-serif;font-size:.9rem;outline:none;}
+.chat-input:focus{border-color:var(--neon-blue);}
+.chat-send{padding:.55rem .9rem;border-radius:6px;background:linear-gradient(135deg,var(--neon-blue),var(--neon-purple));border:none;color:#fff;cursor:pointer;font-size:.9rem;transition:all .25s;}
+.chat-send:hover{transform:scale(1.08);}
+#confetti-canvas{position:fixed;inset:0;z-index:9998;pointer-events:none;display:none;}
+@media(max-width:900px){.booking-layout{grid-template-columns:1fr;}.booking-info-block{position:static;}.nav-links{display:none;}.nav-hamburger{display:flex;}.game-selector-grid{grid-template-columns:1fr;}}
+
+/* ── WHATSAPP FLOAT BUTTON ── */
+#wa-float {
+  position: fixed; bottom: 6.5rem; right: 2rem; z-index: 2000;
+  width: 52px; height: 52px; border-radius: 50%;
+  background: linear-gradient(135deg, #25D366, #128C7E);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; text-decoration: none;
+  box-shadow: 0 4px 20px rgba(37,211,102,.5);
+  transition: all .35s cubic-bezier(.23,1,.32,1);
+  animation: waPulse 3s ease-in-out infinite;
+}
+#wa-float:hover {
+  transform: scale(1.15) translateY(-3px);
+  box-shadow: 0 8px 32px rgba(37,211,102,.7);
+}
+#wa-float svg { width: 28px; height: 28px; fill: #fff; }
+#wa-tooltip {
+  position: fixed; bottom: 7.8rem; right: 5.5rem; z-index: 2000;
+  background: rgba(0,10,25,.95); border: 1px solid rgba(37,211,102,.3);
+  color: #e0f4ff; font-family: 'Rajdhani', sans-serif; font-size: .82rem;
+  font-weight: 600; padding: .45rem 1rem; border-radius: 8px;
+  white-space: nowrap; pointer-events: none;
+  opacity: 0; transform: translateX(8px);
+  transition: all .3s cubic-bezier(.23,1,.32,1);
+  box-shadow: 0 4px 16px rgba(0,0,0,.4);
+}
+#wa-tooltip::after {
+  content: ''; position: absolute; right: -6px; top: 50%;
+  transform: translateY(-50%); border: 6px solid transparent;
+  border-left-color: rgba(37,211,102,.3); border-right: none;
+}
+#wa-float:hover + #wa-tooltip,
+#wa-float:focus + #wa-tooltip { opacity: 1; transform: translateX(0); }
+@keyframes waPulse {
+  0%,100% { box-shadow: 0 4px 20px rgba(37,211,102,.5); }
+  50% { box-shadow: 0 4px 35px rgba(37,211,102,.85), 0 0 0 8px rgba(37,211,102,.08); }
+}
+</style>
+</head>
+<body>
+<div id="cursor"></div>
+<div id="cursor-dot"></div>
+<canvas id="particle-canvas"></canvas>
+<canvas id="confetti-canvas"></canvas>
+
+<!-- DB Status Banner -->
+<div id="db-status">⚡ LIVE DATABASE CONNECTED</div>
+
+<nav id="main-nav">
+  <a href="index.html" class="nav-logo">⚡ NASSAA UTH HUB</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="games.html">Games</a></li>
+    <li><a href="booking.html" class="active">Book Now</a></li>
+    <li><a href="events.html">Events</a></li>
+    <li><a href="index.html#contact">Location</a></li>
+  </ul>
+  <div class="nav-right">
+    <a href="booking.html" class="nav-cta">BOOK SLOT</a>
+    <div class="nav-hamburger" onclick="toggleMobileNav()"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+
+<div class="mobile-nav" id="mobile-nav">
+  <a href="index.html">🏠 Home</a><a href="games.html">🎮 Games</a>
+  <a href="booking.html">📅 Book Now</a><a href="events.html">🎉 Events</a>
+</div>
+
+<main class="page-main">
+  <div class="page-hero-tag">⚡ BOOK NOW</div>
+  <h1 class="page-hero-title"><span class="grad-text">Reserve Your</span><br>Gaming Slot</h1>
+
+  <div class="booking-layout">
+    <div class="booking-info-block">
+      <p style="color:rgba(200,230,255,.55);font-size:1.05rem;line-height:1.7;margin-bottom:2.5rem;">Instant confirmation. Secure payment. Real-time slot availability. Just pure gaming.</p>
+      <div class="booking-feature" id="feat1"><div class="booking-feature-icon">⚡</div><div class="booking-feature-text"><h4>INSTANT CONFIRMATION</h4><p>Booking saves to our live database instantly. No waiting, no anxiety.</p></div></div>
+      <div class="booking-feature" id="feat2"><div class="booking-feature-icon">🔒</div><div class="booking-feature-text"><h4>SECURE & REAL DATA</h4><p>All bookings powered by Supabase. Your slot is truly reserved.</p></div></div>
+      <div class="booking-feature" id="feat3"><div class="booking-feature-icon">📱</div><div class="booking-feature-text"><h4>WHATSAPP NOTIFICATION</h4><p>Admin gets WhatsApp alert instantly. You get your booking ID.</p></div></div>
+      <div class="booking-feature" id="feat4"><div class="booking-feature-icon">🔄</div><div class="booking-feature-text"><h4>FREE CANCELLATION</h4><p>Cancel or reschedule up to 2 hours before your slot — no charges.</p></div></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:2rem;padding:1.5rem;background:rgba(0,212,255,.04);border:1px solid rgba(0,212,255,.12);border-radius:12px;">
+        <div style="text-align:center;">
+          <div style="font-family:'Orbitron',monospace;font-size:1.8rem;font-weight:900;background:linear-gradient(135deg,var(--neon-blue),var(--neon-purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;">4.9⭐</div>
+          <div style="font-size:.75rem;color:rgba(200,230,255,.4);letter-spacing:.1em;">AVG RATING</div>
+        </div>
+        <div style="text-align:center;">
+          <div style="font-family:'Orbitron',monospace;font-size:1.8rem;font-weight:900;background:linear-gradient(135deg,var(--neon-green),var(--neon-blue));-webkit-background-clip:text;-webkit-text-fill-color:transparent;">2min</div>
+          <div style="font-size:.75rem;color:rgba(200,230,255,.4);letter-spacing:.1em;">TO BOOK</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="booking-panel">
+      <div class="progress-wrap">
+        <div class="progress-steps">
+          <div class="progress-step active" id="ps-1"><div class="progress-step-dot">01</div><div class="progress-step-label">Game</div></div>
+          <div class="progress-step" id="ps-2"><div class="progress-step-dot">02</div><div class="progress-step-label">Slot</div></div>
+          <div class="progress-step" id="ps-3"><div class="progress-step-dot">03</div><div class="progress-step-label">Details</div></div>
+          <div class="progress-step" id="ps-4"><div class="progress-step-dot">04</div><div class="progress-step-label">Confirm</div></div>
+        </div>
+        <div class="progress-bar-track" style="margin-top:1rem;"><div class="progress-bar-fill" id="prog-bar" style="width:25%"></div></div>
+      </div>
+
+      <!-- STEP 1 -->
+      <div class="booking-step active" id="step-1">
+        <div class="form-row">
+          <label class="form-label">Choose Your Game</label>
+          <div class="game-selector-grid" id="game-selector"></div>
+        </div>
+        <div class="form-row">
+          <label class="form-label">Number of Players</label>
+          <select class="form-select" id="sel-players">
+            <option value="1">1 Player</option><option value="2">2 Players</option>
+            <option value="3">3 Players</option><option value="4">4+ Players</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label class="form-label">Date</label>
+          <input type="date" class="form-input" id="sel-date">
+        </div>
+        <div class="form-nav">
+          <button class="btn-primary" onclick="goStep(1,2)">NEXT: PICK YOUR SLOT →</button>
+        </div>
+      </div>
+
+      <!-- STEP 2 -->
+      <div class="booking-step" id="step-2">
+        <div class="form-row">
+          <label class="form-label">Available Slots <span id="slot-loading-text" style="color:var(--neon-blue);font-size:.65rem;"></span></label>
+          <p style="font-size:.82rem;color:rgba(200,230,255,.4);margin-bottom:.8rem;">🟢 Available &nbsp; 🔴 Fully Booked &nbsp; Click to select your time</p>
+          <div class="slots-grid" id="slots-grid"></div>
+        </div>
+        <div id="slot-error" style="color:var(--neon-pink);font-size:.82rem;margin-top:.6rem;display:none;">⚠️ Please select a time slot to continue.</div>
+        <div class="form-nav">
+          <button class="btn-secondary" onclick="goStep(2,1)">← BACK</button>
+          <button class="btn-primary" onclick="goStep(2,3)">NEXT: YOUR DETAILS →</button>
+        </div>
+      </div>
+
+      <!-- STEP 3 -->
+      <div class="booking-step" id="step-3">
+        <div class="form-row">
+          <label class="form-label">Your Name</label>
+          <input type="text" class="form-input" id="inp-name" placeholder="Enter your full name">
+        </div>
+        <div class="form-row">
+          <label class="form-label">Phone Number</label>
+          <input type="tel" class="form-input" id="inp-phone" placeholder="+91 98765 43210">
+        </div>
+        <div class="form-row">
+          <label class="form-label">Email Address</label>
+          <input type="email" class="form-input" id="inp-email" placeholder="you@email.com">
+        </div>
+        <div id="detail-error" style="color:var(--neon-pink);font-size:.82rem;margin-top:-.5rem;margin-bottom:.8rem;display:none;"></div>
+        <div class="form-nav">
+          <button class="btn-secondary" onclick="goStep(3,2)">← BACK</button>
+          <button class="btn-primary" onclick="goStep(3,4)">REVIEW BOOKING →</button>
+        </div>
+      </div>
+
+      <!-- STEP 4 -->
+      <div class="booking-step" id="step-4">
+        <div class="booking-summary" id="booking-summary"></div>
+        <div style="background:rgba(0,212,255,.05);border:1px solid rgba(0,212,255,.15);border-radius:8px;padding:1rem;margin-bottom:1rem;font-size:.85rem;color:rgba(200,230,255,.6);line-height:1.7;">
+          🎮 You're almost in the game!<br>Confirm to lock your slot. Admin will be notified instantly via WhatsApp.
+        </div>
+        <div class="whatsapp-notif">
+          <div class="wa-icon">💬</div>
+          <div>Admin gets WhatsApp notification within seconds of your booking.</div>
+        </div>
+        <div class="form-nav" style="margin-top:1.5rem;">
+          <button class="btn-secondary" onclick="goStep(4,3)">← BACK</button>
+          <button class="btn-primary" id="confirm-btn" onclick="confirmBooking()">🎉 CONFIRM BOOKING</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<div class="neon-divider"></div>
+<footer>
+  <div class="footer-logo">⚡ NASSAA UTH HUB</div>
+  <div class="footer-links">
+    <a href="index.html">Home</a><a href="games.html">Games</a>
+    <a href="booking.html">Booking</a><a href="events.html">Events</a>
+  </div>
+  <div class="footer-copy">© 2025 Nassaa Uth Hub, Besant Nagar, Chennai.</div>
+</footer>
+
+
+<!-- WhatsApp Float Button -->
+<a id="wa-float" href="https://wa.me/919456789200?text=Hi%21%20I%20want%20to%20book%20a%20slot%20at%20Nassaa%20Uth%20Hub%20%F0%9F%8E%AE" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </svg>
+</a>
+<div id="wa-tooltip">💬 Chat on WhatsApp</div>
+
+<div id="chat-bubble" onclick="toggleChat()">🤖</div>
+<div id="chat-window">
+  <div class="chat-header"><div class="chat-avatar">⚡</div><div><div class="chat-title">NUH AI ASSISTANT</div><div class="chat-status">Online now</div></div></div>
+  <div id="chat-messages"><div class="msg msg-bot">Hey! 🎮 Need help booking? Ask me about games, slots, or pricing!</div></div>
+  <div class="chat-input-row">
+    <input class="chat-input" id="chat-in" placeholder="Ask me anything..." onkeydown="if(event.key==='Enter')sendChat()">
+    <button class="chat-send" onclick="sendChat()">➤</button>
+  </div>
+</div>
+
+<script>
+// ─── SUPABASE SETUP ───────────────────────────────────────────────
+const SUPABASE_URL = 'https://YOUR_PROJECT_REF.supabase.co';
+const SUPABASE_ANON_KEY = 'YOUR_ANON_KEY_HERE';
+
+let supabase = null;
+let isLiveDB = false;
+
+function setDBStatus(mode, msg) {
+  try {
+    const el = document.getElementById('db-status');
+    if (el) { el.className = mode; el.textContent = msg; }
+  } catch(e) {}
+}
+
+async function initSupabase() {
+  try {
+    if (SUPABASE_URL.includes('YOUR_PROJECT_REF')) {
+      setDBStatus('demo', '⚠️ DEMO MODE — Bookings saved locally');
+      return false;
+    }
+    // Dynamically load Supabase CDN so it never blocks the page
+    await new Promise((resolve, reject) => {
+      const s = document.createElement('script');
+      s.src = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';
+      s.onload = resolve;
+      s.onerror = reject;
+      document.head.appendChild(s);
+    });
+    supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    await supabase.from('bookings').select('count').limit(1);
+    isLiveDB = true;
+    setDBStatus('live', '⚡ LIVE DATABASE CONNECTED');
+    setTimeout(() => {
+      const el = document.getElementById('db-status');
+      if (el) el.style.opacity = '0';
+    }, 3000);
+    return true;
+  } catch(e) {
+    console.log('Supabase unavailable, using localStorage:', e.message);
+    setDBStatus('demo', '⚠️ DEMO MODE — Bookings saved locally');
+    isLiveDB = false;
+    return false;
+  }
+}
+
+// Save booking to Supabase or localStorage
+async function saveBooking(bookingData) {
+  if (isLiveDB && supabase) {
+    const { data, error } = await supabase.from('bookings').insert([{
+      id: bookingData.id,
+      name: bookingData.name,
+      phone: bookingData.phone,
+      email: bookingData.email,
+      game: bookingData.game,
+      game_icon: bookingData.icon,
+      date: bookingData.date,
+      time: bookingData.time,
+      players: parseInt(bookingData.players),
+      price: bookingData.price,
+      status: 'Pending'
+    }]);
+    if (error) throw error;
+    return true;
+  } else {
+    // Fallback to localStorage
+    const bookings = JSON.parse(localStorage.getItem('nuh_bookings') || '[]');
+    bookings.push({ ...bookingData, status: 'Pending', created: new Date().toISOString() });
+    localStorage.setItem('nuh_bookings', JSON.stringify(bookings));
+    return true;
+  }
+}
+
+// Get booked slots for a date+game combo
+async function getBookedSlots(date, gameName) {
+  if (isLiveDB && supabase) {
+    const { data, error } = await supabase
+      .from('bookings')
+      .select('time')
+      .eq('date', date)
+      .eq('game', gameName)
+      .neq('status', 'Cancelled');
+    if (error) return [];
+    return (data || []).map(b => b.time);
+  } else {
+    const bookings = JSON.parse(localStorage.getItem('nuh_bookings') || '[]');
+    return bookings
+      .filter(b => b.date === date && b.game === gameName && b.status !== 'Cancelled')
+      .map(b => b.time);
+  }
+}
+
+// ─── WHATSAPP NOTIFICATION ───────────────────────────────────────
+// Sends via Twilio/WhatsApp Business API or a simple webhook
+// Replace WEBHOOK_URL with your actual endpoint (e.g., Zapier, Make.com, or custom)
+async function sendWhatsAppNotification(booking) {
+  const WEBHOOK_URL = 'YOUR_WHATSAPP_WEBHOOK_URL'; // e.g., https://hooks.zapier.com/...
+  if (WEBHOOK_URL.includes('YOUR_')) return; // Skip if not configured
+
+  const message = `🎮 NEW BOOKING at Nassaa Uth Hub!\n\n` +
+    `📋 ID: ${booking.id}\n` +
+    `👤 Name: ${booking.name}\n` +
+    `📞 Phone: ${booking.phone}\n` +
+    `🎯 Game: ${booking.game}\n` +
+    `📅 Date: ${booking.date}\n` +
+    `⏰ Time: ${booking.time}\n` +
+    `👥 Players: ${booking.players}\n` +
+    `💰 Price: ${booking.price}`;
+
+  try {
+    await fetch(WEBHOOK_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ message, booking })
+    });
+  } catch(e) {
+    console.log('WhatsApp notification failed (non-critical):', e.message);
+  }
+}
+
+// ─── CURSOR ──────────────────────────────────────────────────────
+const cur=document.getElementById('cursor'),dot=document.getElementById('cursor-dot');
+let mx=0,my=0,cx=0,cy=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;dot.style.left=mx+'px';dot.style.top=my+'px';});
+setInterval(()=>{cx+=(mx-cx)*.15;cy+=(my-cy)*.15;cur.style.left=cx+'px';cur.style.top=cy+'px';},16);
+document.addEventListener('mouseover',e=>{if(e.target.closest('button,a,.game-select-card,.slot-btn')){cur.style.width='40px';cur.style.height='40px';cur.style.borderColor='var(--neon-purple)';}});
+document.addEventListener('mouseout',e=>{if(e.target.closest('button,a,.game-select-card,.slot-btn')){cur.style.width='20px';cur.style.height='20px';cur.style.borderColor='var(--neon-blue)';}});
+
+// ─── PARTICLES ───────────────────────────────────────────────────
+const canvas=document.getElementById('particle-canvas'),ctx=canvas.getContext('2d');
+let W,H,particles=[];
+function resize(){W=canvas.width=window.innerWidth;H=canvas.height=window.innerHeight;}
+resize();window.addEventListener('resize',resize);
+class Particle{constructor(){this.reset();}reset(){this.x=Math.random()*W;this.y=Math.random()*H;this.vx=(Math.random()-.5)*.35;this.vy=(Math.random()-.5)*.35;this.r=Math.random()*1.6+.4;const hues=['0,212,255','178,0,255','255,0,153'];this.color=hues[Math.floor(Math.random()*hues.length)];this.alpha=Math.random()*.4+.1;}update(mx,my){const dx=this.x-mx,dy=this.y-my,d=Math.sqrt(dx*dx+dy*dy);if(d<100){const f=.4/d;this.vx+=dx*f;this.vy+=dy*f;}this.x+=this.vx;this.y+=this.vy;this.vx*=.98;this.vy*=.98;if(this.x<0||this.x>W||this.y<0||this.y>H)this.reset();}draw(){ctx.beginPath();ctx.arc(this.x,this.y,this.r,0,Math.PI*2);ctx.fillStyle=`rgba(${this.color},${this.alpha})`;ctx.fill();}}
+for(let i=0;i<100;i++)particles.push(new Particle());
+let pmx=W/2,pmy=H/2;
+document.addEventListener('mousemove',e=>{pmx=e.clientX;pmy=e.clientY;});
+(function anim(){ctx.clearRect(0,0,W,H);particles.forEach(p=>{p.update(pmx,pmy);p.draw();});requestAnimationFrame(anim);})();
+window.addEventListener('scroll',()=>{document.getElementById('main-nav').classList.toggle('scrolled',window.scrollY>50);});
+function toggleMobileNav(){document.getElementById('mobile-nav').classList.toggle('open');}
+const feats=['feat1','feat2','feat3','feat4'];
+feats.forEach((id,i)=>{setTimeout(()=>{document.getElementById(id).classList.add('visible');},600+i*150);});
+
+// ─── GAME DATA ───────────────────────────────────────────────────
+const games=[
+  {id:'bowling',icon:'🎳',name:'BOWLING',price:'₹250/game'},
+  {id:'vr',icon:'🥽',name:'VR SHOWDOWN',price:'₹350/30min'},
+  {id:'boxing',icon:'🥊',name:'BOXING VR',price:'₹300/30min'},
+  {id:'racing',icon:'🏎',name:'RACING SIM',price:'₹300/30min'},
+  {id:'arcade',icon:'🕹',name:'ARCADE ZONE',price:'₹200/hr'},
+  {id:'laser',icon:'🎯',name:'LASER TAG',price:'₹400/session'},
+  {id:'pool',icon:'🎱',name:'POOL TABLE',price:'₹150/30min'},
+  {id:'karaoke',icon:'🎤',name:'KARAOKE',price:'₹600/hr'},
+];
+
+let selectedGame=null;
+let selectedSlot=null;
+const urlParams=new URLSearchParams(window.location.search);
+const preSelectGame=urlParams.get('game');
+
+// Render game selector
+const gsel=document.getElementById('game-selector');
+games.forEach(g=>{
+  const div=document.createElement('div');
+  div.className='game-select-card';div.dataset.id=g.id;div.dataset.name=g.name;div.dataset.price=g.price;
+  div.innerHTML=`<span class="game-select-icon">${g.icon}</span><div><div class="game-select-name">${g.name}</div><div class="game-select-price">${g.price}</div></div>`;
+  div.addEventListener('click',()=>{
+    document.querySelectorAll('.game-select-card').forEach(c=>c.classList.remove('selected'));
+    div.classList.add('selected');selectedGame=g;
+  });
+  gsel.appendChild(div);
+  if(preSelectGame&&g.name.toLowerCase().includes(preSelectGame.toLowerCase())){
+    setTimeout(()=>{div.click();},100);
+  }
+});
+
+const dateInput=document.getElementById('sel-date');
+const today=new Date();
+dateInput.min=today.toISOString().split('T')[0];
+dateInput.value=today.toISOString().split('T')[0];
+
+// ─── SLOT MANAGEMENT WITH REAL AVAILABILITY ───────────────────
+const slotTimes=['10:00 AM','11:00 AM','12:00 PM','1:00 PM','2:00 PM','3:00 PM','4:00 PM','5:00 PM','6:00 PM','7:00 PM','8:00 PM','9:00 PM'];
+
+async function renderSlots(){
+  const sg=document.getElementById('slots-grid');
+  const loadTxt=document.getElementById('slot-loading-text');
+  sg.innerHTML='<div style="grid-column:1/-1;text-align:center;color:var(--neon-blue);padding:1rem;font-family:Share Tech Mono,monospace;font-size:.8rem;"><span class="spinner"></span> Loading real-time availability...</div>';
+  loadTxt.textContent='(checking live data...)';
+
+  const date=document.getElementById('sel-date').value;
+  const gameName=selectedGame?selectedGame.name:'BOWLING';
+
+  // Get actually booked slots
+  const bookedTimes=await getBookedSlots(date, gameName);
+  loadTxt.textContent='';
+  sg.innerHTML='';
+
+  slotTimes.forEach((t,i)=>{
+    const isFull=bookedTimes.includes(t);
+    const btn=document.createElement('div');
+    btn.className='slot-btn'+(isFull?' full':'');
+    btn.innerHTML=`${t}<span class="slot-availability">${isFull?'🔴 BOOKED':'🟢 OPEN'}</span>`;
+    if(!isFull){
+      btn.addEventListener('click',function(){
+        document.querySelectorAll('.slot-btn:not(.full)').forEach(b=>b.classList.remove('selected'));
+        this.classList.add('selected');
+        selectedSlot=t;
+        document.getElementById('slot-error').style.display='none';
+      });
+    }
+    sg.appendChild(btn);
+  });
+}
+
+// ─── MULTI-STEP FORM ─────────────────────────────────────────────
+let currentStep=1;
+function goStep(from,to){
+  if(to>from){
+    if(from===1){
+      if(!selectedGame){alert('Please select a game to continue!');return;}
+      if(!document.getElementById('sel-date').value){alert('Please select a date!');return;}
+    }
+    if(from===2){
+      if(selectedSlot===null){document.getElementById('slot-error').style.display='block';return;}
+      document.getElementById('slot-error').style.display='none';
+    }
+    if(from===3){
+      const name=document.getElementById('inp-name').value.trim();
+      const phone=document.getElementById('inp-phone').value.trim();
+      const email=document.getElementById('inp-email').value.trim();
+      const errEl=document.getElementById('detail-error');
+      if(!name||!phone||!email){errEl.textContent='⚠️ Please fill in all fields to continue.';errEl.style.display='block';return;}
+      if(!/\S+@\S+\.\S+/.test(email)){errEl.textContent='⚠️ Please enter a valid email address.';errEl.style.display='block';return;}
+      errEl.style.display='none';
+      buildSummary();
+    }
+  }
+  document.getElementById('step-'+from).classList.remove('active');
+  if(to>from){
+    document.getElementById('ps-'+from).classList.remove('active');
+    document.getElementById('ps-'+from).classList.add('done');
+    document.getElementById('ps-'+to).classList.add('active');
+  } else {
+    document.getElementById('ps-'+from).classList.remove('active','done');
+    document.getElementById('ps-'+from).classList.add('active');
+    document.getElementById('ps-'+to).classList.remove('done');
+    document.getElementById('ps-'+to).classList.add('active');
+    for(let s=to+1;s<=4;s++){document.getElementById('ps-'+s).classList.remove('active','done');}
+  }
+  document.getElementById('prog-bar').style.width=(to/4*100)+'%';
+  currentStep=to;
+  document.getElementById('step-'+to).classList.add('active');
+  document.querySelector('.booking-panel').scrollIntoView({behavior:'smooth',block:'start'});
+
+  // Load slots when reaching step 2
+  if(to===2) renderSlots();
+}
+
+function buildSummary(){
+  const date=document.getElementById('sel-date').value;
+  const players=document.getElementById('sel-players').value;
+  const name=document.getElementById('inp-name').value;
+  const phone=document.getElementById('inp-phone').value;
+  document.getElementById('booking-summary').innerHTML=`
+    <div class="summary-row"><span class="summary-label">Game</span><span class="summary-value">${selectedGame.icon} ${selectedGame.name}</span></div>
+    <div class="summary-row"><span class="summary-label">Date</span><span class="summary-value">${date}</span></div>
+    <div class="summary-row"><span class="summary-label">Time Slot</span><span class="summary-value">${selectedSlot}</span></div>
+    <div class="summary-row"><span class="summary-label">Players</span><span class="summary-value">${players}</span></div>
+    <div class="summary-row"><span class="summary-label">Name</span><span class="summary-value">${name}</span></div>
+    <div class="summary-row"><span class="summary-label">Phone</span><span class="summary-value">${phone}</span></div>
+    <div class="summary-row"><span class="summary-label">Total Price</span><span class="summary-value summary-total">${selectedGame.price}</span></div>`;
+}
+
+async function confirmBooking(){
+  const btn=document.getElementById('confirm-btn');
+  btn.disabled=true;
+  btn.innerHTML='<span class="spinner"></span> SAVING...';
+
+  const bookingId='NUH-'+Math.random().toString(36).substr(2,8).toUpperCase();
+  const date=document.getElementById('sel-date').value;
+  const players=document.getElementById('sel-players').value;
+  const name=document.getElementById('inp-name').value;
+  const phone=document.getElementById('inp-phone').value;
+  const email=document.getElementById('inp-email').value;
+
+  const bookingData={
+    id:bookingId,game:selectedGame.name,icon:selectedGame.icon,
+    date,time:selectedSlot,players,name,phone,email,price:selectedGame.price
+  };
+
+  try {
+    await saveBooking(bookingData);
+    // Send WhatsApp notification (non-blocking)
+    sendWhatsAppNotification(bookingData);
+    launchConfetti();
+
+    const panel=document.querySelector('.booking-panel');
+    panel.style.border='1px solid rgba(0,255,136,.3)';
+    panel.style.boxShadow='0 0 80px rgba(0,255,136,.1)';
+
+    document.getElementById('step-4').innerHTML=`
+      <div class="confirm-success">
+        <div class="success-icon">🎉</div>
+        <div class="success-title">BOOKING CONFIRMED!</div>
+        <div class="success-sub">Your slot is locked, ${name}! 🎮<br>Admin has been notified. Show this ID at the venue.</div>
+        <div class="booking-id-box">BOOKING ID: ${bookingId}</div>
+        <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+          <a href="index.html" class="btn-primary" style="text-decoration:none;display:inline-block;flex:none">🏠 GO HOME</a>
+          <a href="booking.html" class="btn-secondary" style="text-decoration:none;display:inline-block;flex:none">BOOK ANOTHER</a>
+        </div>
+        ${isLiveDB?'<p style="margin-top:1rem;font-size:.75rem;color:var(--neon-green);font-family:Share Tech Mono,monospace;">✅ Saved to live database</p>':'<p style="margin-top:1rem;font-size:.75rem;color:var(--gold);font-family:Share Tech Mono,monospace;">⚠️ Demo mode — connect Supabase for real bookings</p>'}
+      </div>`;
+  } catch(err) {
+    btn.disabled=false;
+    btn.innerHTML='🎉 CONFIRM BOOKING';
+    alert('Booking failed: '+err.message+'\nPlease try again.');
+  }
+}
+
+// ─── CONFETTI ────────────────────────────────────────────────────
+const ccanvas=document.getElementById('confetti-canvas'),cctx=ccanvas.getContext('2d');
+let confettiPieces=[];
+function launchConfetti(){
+  ccanvas.style.display='block';ccanvas.width=window.innerWidth;ccanvas.height=window.innerHeight;confettiPieces=[];
+  const colors=['#00d4ff','#b200ff','#ff0099','#00ff88','#ffd700'];
+  for(let i=0;i<150;i++){confettiPieces.push({x:Math.random()*ccanvas.width,y:-20,vx:(Math.random()-.5)*6,vy:Math.random()*5+3,r:Math.random()*8+4,c:colors[Math.floor(Math.random()*colors.length)],rot:Math.random()*360,rotV:(Math.random()-.5)*8,alpha:1});}
+  animConfetti();setTimeout(()=>{ccanvas.style.display='none';confettiPieces=[];},3500);
+}
+function animConfetti(){
+  if(!confettiPieces.length)return;
+  cctx.clearRect(0,0,ccanvas.width,ccanvas.height);
+  confettiPieces.forEach(p=>{p.y+=p.vy;p.x+=p.vx;p.vy+=.1;p.rot+=p.rotV;p.alpha-=.008;cctx.save();cctx.translate(p.x,p.y);cctx.rotate(p.rot*Math.PI/180);cctx.globalAlpha=Math.max(0,p.alpha);cctx.fillStyle=p.c;cctx.fillRect(-p.r/2,-p.r/2,p.r,p.r/2);cctx.restore();});
+  confettiPieces=confettiPieces.filter(p=>p.alpha>0);
+  if(confettiPieces.length)requestAnimationFrame(animConfetti);
+}
+
+// ─── CHATBOT ─────────────────────────────────────────────────────
+function toggleChat(){const w=document.getElementById('chat-window');w.classList.toggle('open');}
+const chatReplies={'book':"You're already on the booking page! Just pick a game and slot. 🎮",'price':'Bowling: ₹250 · VR: ₹350/30min · Arcade: ₹200/hr · Laser Tag: ₹400','cancel':'You can cancel for free up to 2 hours before your slot. Just call us! 📞','default':"I'm here to help! Ask about pricing, games, or cancellation. 🎮"};
+function sendChat(){
+  const inp=document.getElementById('chat-in'),msg=inp.value.trim();if(!msg)return;
+  const msgs=document.getElementById('chat-messages');
+  const u=document.createElement('div');u.className='msg msg-user';u.textContent=msg;msgs.appendChild(u);inp.value='';
+  const t=document.createElement('div');t.className='msg typing';t.innerHTML='<span></span><span></span><span></span>';msgs.appendChild(t);msgs.scrollTop=msgs.scrollHeight;
+  setTimeout(()=>{t.remove();const lower=msg.toLowerCase();let reply=chatReplies.default;for(const[k,v]of Object.entries(chatReplies)){if(lower.includes(k)){reply=v;break;}}const b=document.createElement('div');b.className='msg msg-bot';b.textContent=reply;msgs.appendChild(b);msgs.scrollTop=msgs.scrollHeight;},900);
+}
+
+// ─── INIT ────────────────────────────────────────────────────────
+// Run initSupabase without blocking - page works even if it fails
+initSupabase().catch(e => console.log('Init error (non-fatal):', e.message));
+</script>
+</body>
+</html>

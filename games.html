@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Explore all games at Nassaa Uth Hub — Bowling, VR, Arcade, Laser Tag in Besant Nagar, Chennai.">
+<title>Games — Nassaa Uth Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Rajdhani:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+:root{--neon-blue:#00d4ff;--neon-purple:#b200ff;--neon-pink:#ff0099;--neon-green:#00ff88;--gold:#ffd700;--bg-deep:#030508;--bg-dark:#060c14;--bg-card:rgba(0,180,255,0.04);}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg-deep);color:#e0f4ff;font-family:'Rajdhani',sans-serif;overflow-x:hidden;cursor:none;}
+#cursor{position:fixed;width:20px;height:20px;border:2px solid var(--neon-blue);border-radius:50%;pointer-events:none;z-index:99999;transform:translate(-50%,-50%);transition:width .15s,height .15s,border-color .15s;mix-blend-mode:screen;}
+#cursor-dot{position:fixed;width:5px;height:5px;background:var(--neon-blue);border-radius:50%;pointer-events:none;z-index:99999;transform:translate(-50%,-50%);}
+#particle-canvas{position:fixed;inset:0;z-index:0;pointer-events:none;}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;display:flex;align-items:center;justify-content:space-between;padding:1.1rem 4%;backdrop-filter:blur(20px);background:rgba(3,5,8,.85);border-bottom:1px solid rgba(0,212,255,.1);transition:all .4s;}
+nav.scrolled{padding:.8rem 4%;box-shadow:0 4px 40px rgba(0,0,0,.5);}
+.nav-logo{font-family:'Orbitron',monospace;font-weight:900;font-size:1.05rem;letter-spacing:.12em;background:linear-gradient(135deg,var(--neon-blue),var(--neon-purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;cursor:pointer;text-decoration:none;}
+.nav-links{display:flex;gap:2rem;list-style:none;}
+.nav-links a{font-family:'Rajdhani',sans-serif;font-weight:600;font-size:.88rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(224,244,255,.55);text-decoration:none;transition:color .3s;position:relative;padding-bottom:2px;}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:1px;background:var(--neon-blue);transition:width .3s;}
+.nav-links a:hover,.nav-links a.active{color:var(--neon-blue);}
+.nav-links a:hover::after,.nav-links a.active::after{width:100%;}
+.nav-right{display:flex;align-items:center;gap:1rem;}
+.nav-cta{padding:.5rem 1.4rem;border:1px solid var(--neon-blue);border-radius:4px;background:transparent;color:var(--neon-blue);font-family:'Orbitron',monospace;font-size:.72rem;font-weight:700;letter-spacing:.1em;cursor:pointer;transition:all .3s;position:relative;overflow:hidden;text-decoration:none;display:inline-block;}
+.nav-cta::before{content:'';position:absolute;inset:0;background:var(--neon-blue);transform:translateX(-105%);transition:transform .3s;z-index:-1;}
+.nav-cta:hover{color:#000;box-shadow:0 0 24px rgba(0,212,255,.5);}
+.nav-cta:hover::before{transform:translateX(0);}
+.nav-hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;}
+.nav-hamburger span{width:24px;height:2px;background:var(--neon-blue);border-radius:2px;transition:all .3s;}
+.mobile-nav{display:none;position:fixed;top:64px;left:0;right:0;z-index:999;background:rgba(3,5,8,.97);backdrop-filter:blur(20px);border-bottom:1px solid rgba(0,212,255,.15);padding:1.5rem 6%;flex-direction:column;gap:1.2rem;}
+.mobile-nav.open{display:flex;}
+.mobile-nav a{font-family:'Rajdhani',sans-serif;font-weight:600;font-size:1.1rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(224,244,255,.7);text-decoration:none;padding:.5rem 0;border-bottom:1px solid rgba(0,212,255,.08);}
+
+/* PAGE HERO */
+.page-hero{padding:9rem 6% 5rem;background:radial-gradient(ellipse 70% 50% at 50% 30%,rgba(0,80,160,.15),transparent);position:relative;z-index:1;}
+.page-hero-tag{display:inline-block;font-family:'Share Tech Mono',monospace;font-size:.75rem;letter-spacing:.35em;text-transform:uppercase;color:var(--neon-blue);border:1px solid rgba(0,212,255,.3);padding:.3rem .9rem;border-radius:2px;margin-bottom:1rem;}
+.page-hero-title{font-family:'Orbitron',monospace;font-weight:900;font-size:clamp(2.5rem,7vw,5.5rem);line-height:.95;margin-bottom:1rem;}
+.grad-text{background:linear-gradient(135deg,var(--neon-blue),var(--neon-purple),var(--neon-pink));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.page-hero-sub{color:rgba(200,230,255,.6);font-size:1.1rem;line-height:1.7;max-width:550px;}
+
+/* FILTER TABS */
+.filter-tabs{display:flex;gap:.8rem;flex-wrap:wrap;margin:2.5rem 0;}
+.filter-tab{padding:.5rem 1.4rem;border-radius:30px;border:1px solid rgba(0,212,255,.25);background:rgba(0,212,255,.04);color:rgba(200,230,255,.6);font-family:'Rajdhani',sans-serif;font-weight:600;font-size:.85rem;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:all .3s;}
+.filter-tab:hover{border-color:var(--neon-blue);color:var(--neon-blue);}
+.filter-tab.active{border-color:var(--neon-blue);background:rgba(0,212,255,.15);color:#fff;box-shadow:0 0 20px rgba(0,212,255,.2);}
+
+/* GAMES GRID */
+.section-wrap{padding:0 6% 7rem;max-width:1300px;margin:0 auto;}
+.games-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:1.5rem;}
+.game-card{position:relative;border-radius:14px;overflow:hidden;background:var(--bg-card);border:1px solid rgba(0,212,255,.12);padding:2.2rem 2rem 2rem;transition:transform .5s cubic-bezier(.23,1,.32,1),box-shadow .5s,border-color .5s;cursor:pointer;transform-style:preserve-3d;}
+.game-card:hover{transform:translateY(-14px) rotateX(4deg) rotateY(-3deg) scale(1.03);box-shadow:0 28px 80px rgba(0,212,255,.22),0 0 60px rgba(178,0,255,.12),inset 0 1px 0 rgba(0,212,255,.3);border-color:rgba(0,212,255,.45);}
+.game-card::before{content:'';position:absolute;inset:0;opacity:0;background:radial-gradient(circle at 50% 0%,rgba(0,212,255,.12),transparent 60%);transition:opacity .5s;}
+.game-card:hover::before{opacity:1;}
+.game-card.hidden{display:none;}
+.game-icon{font-size:3.2rem;margin-bottom:1.2rem;display:block;filter:drop-shadow(0 0 12px rgba(0,212,255,.5));transition:transform .4s cubic-bezier(.23,1,.32,1);}
+.game-card:hover .game-icon{transform:scale(1.2) rotate(-5deg);}
+.game-name{font-family:'Orbitron',monospace;font-size:1.1rem;font-weight:700;letter-spacing:.06em;color:#fff;margin-bottom:.4rem;}
+.game-desc{font-size:.9rem;color:rgba(200,230,255,.5);line-height:1.6;margin-bottom:1.4rem;}
+.game-meta{display:flex;gap:.8rem;flex-wrap:wrap;margin-bottom:1.2rem;}
+.game-meta-item{font-family:'Share Tech Mono',monospace;font-size:.72rem;color:rgba(200,230,255,.4);background:rgba(0,212,255,.05);border:1px solid rgba(0,212,255,.12);padding:.25rem .7rem;border-radius:3px;}
+.game-price-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;}
+.game-price{font-family:'Orbitron',monospace;font-size:1.3rem;font-weight:900;background:linear-gradient(135deg,var(--neon-green),var(--neon-blue));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.game-price span{font-size:.7rem;opacity:.6;font-family:'Rajdhani',sans-serif;}
+.game-badge{font-size:.65rem;letter-spacing:.15em;text-transform:uppercase;padding:.25rem .7rem;border-radius:2px;background:rgba(0,255,136,.12);color:var(--neon-green);border:1px solid rgba(0,255,136,.3);}
+.game-badge.hot{background:rgba(255,0,153,.12);color:var(--neon-pink);border-color:rgba(255,0,153,.3);}
+.game-badge.vr{background:rgba(178,0,255,.12);color:#d97aff;border-color:rgba(178,0,255,.3);}
+.game-book-btn{width:100%;padding:.65rem;border-radius:8px;background:linear-gradient(135deg,var(--neon-blue),var(--neon-purple));border:none;color:#fff;font-family:'Orbitron',monospace;font-size:.72rem;font-weight:700;letter-spacing:.1em;cursor:pointer;transition:all .35s cubic-bezier(.23,1,.32,1);text-decoration:none;display:block;text-align:center;}
+.game-book-btn:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(0,212,255,.4);}
+.game-book-btn:active{transform:translateY(0);}
+
+/* DIVIDER */
+.neon-divider{width:100%;height:1px;background:linear-gradient(90deg,transparent,var(--neon-blue),var(--neon-purple),var(--neon-pink),transparent);opacity:.3;}
+
+/* CTA BANNER */
+.cta-banner{background:linear-gradient(135deg,rgba(0,100,200,.15),rgba(178,0,255,.12));border:1px solid rgba(0,212,255,.2);border-radius:16px;padding:3.5rem;text-align:center;margin:5rem 0;position:relative;overflow:hidden;}
+.cta-banner::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,rgba(0,212,255,.08),transparent 60%);animation:cta-pulse 4s ease-in-out infinite;}
+@keyframes cta-pulse{0%,100%{opacity:.5;}50%{opacity:1;}}
+.cta-banner h2{font-family:'Orbitron',monospace;font-weight:900;font-size:clamp(1.5rem,4vw,2.5rem);color:#fff;margin-bottom:1rem;position:relative;z-index:1;}
+.cta-banner p{color:rgba(200,230,255,.6);font-size:1rem;margin-bottom:2rem;position:relative;z-index:1;}
+.btn-primary{padding:.85rem 2.5rem;border-radius:4px;background:linear-gradient(135deg,var(--neon-blue),var(--neon-purple));color:#fff;font-family:'Orbitron',monospace;font-size:.78rem;font-weight:700;letter-spacing:.12em;border:none;cursor:pointer;transition:all .35s cubic-bezier(.4,0,.2,1);position:relative;overflow:hidden;text-decoration:none;display:inline-block;}
+.btn-primary:hover{transform:translateY(-4px) scale(1.04);box-shadow:0 12px 40px rgba(0,212,255,.5);}
+.btn-secondary{padding:.85rem 2.5rem;border-radius:4px;border:1px solid rgba(0,212,255,.5);background:rgba(0,212,255,.06);color:var(--neon-blue);font-family:'Orbitron',monospace;font-size:.78rem;font-weight:700;letter-spacing:.12em;cursor:pointer;transition:all .35s;text-decoration:none;display:inline-block;}
+.btn-secondary:hover{background:rgba(0,212,255,.15);transform:translateY(-4px);box-shadow:0 12px 40px rgba(0,212,255,.25);}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .8s cubic-bezier(.4,0,.2,1),transform .8s cubic-bezier(.4,0,.2,1);}
+.reveal.visible{opacity:1;transform:translateY(0);}
+
+/* FOOTER */
+footer{padding:2.5rem 6%;border-top:1px solid rgba(0,212,255,.1);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;background:rgba(0,0,0,.4);}
+.footer-logo{font-family:'Orbitron',monospace;font-weight:900;font-size:.95rem;letter-spacing:.12em;background:linear-gradient(135deg,var(--neon-blue),var(--neon-purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.footer-copy{font-size:.8rem;color:rgba(200,230,255,.25);}
+.footer-links{display:flex;gap:1.5rem;}
+.footer-links a{font-size:.78rem;color:rgba(200,230,255,.3);text-decoration:none;transition:color .3s;}
+.footer-links a:hover{color:var(--neon-blue);}
+
+/* CHATBOT */
+#chat-bubble{position:fixed;bottom:2rem;right:2rem;z-index:2000;width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,var(--neon-blue),var(--neon-purple));display:flex;align-items:center;justify-content:center;font-size:1.4rem;cursor:pointer;box-shadow:0 0 30px rgba(0,212,255,.5);transition:all .35s;animation:chatPulse 3s ease-in-out infinite;}
+@keyframes chatPulse{0%,100%{box-shadow:0 0 30px rgba(0,212,255,.5);}50%{box-shadow:0 0 50px rgba(178,0,255,.6);}}
+#chat-bubble:hover{transform:scale(1.12);}
+#chat-window{position:fixed;bottom:5.5rem;right:2rem;z-index:2000;width:320px;border-radius:16px;background:rgba(3,8,20,.97);border:1px solid rgba(0,212,255,.25);backdrop-filter:blur(20px);box-shadow:0 20px 60px rgba(0,0,0,.5);display:none;flex-direction:column;overflow:hidden;}
+#chat-window.open{display:flex;animation:chatOpen .3s cubic-bezier(.23,1,.32,1);}
+@keyframes chatOpen{from{opacity:0;transform:scale(.85) translateY(20px);}to{opacity:1;transform:scale(1) translateY(0);}}
+.chat-header{padding:1rem 1.2rem;border-bottom:1px solid rgba(0,212,255,.1);display:flex;align-items:center;gap:.8rem;}
+.chat-avatar{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--neon-blue),var(--neon-purple));display:flex;align-items:center;justify-content:center;font-size:1rem;}
+.chat-title{font-family:'Orbitron',monospace;font-size:.8rem;font-weight:700;color:#fff;}
+.chat-status{font-size:.7rem;color:var(--neon-green);display:flex;align-items:center;gap:.3rem;}
+.chat-status::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--neon-green);display:inline-block;animation:statusPulse 2s infinite;}
+@keyframes statusPulse{0%,100%{opacity:1;}50%{opacity:.3;}}
+#chat-messages{flex:1;padding:1rem;overflow-y:auto;max-height:280px;display:flex;flex-direction:column;gap:.8rem;}
+.msg{max-width:85%;}
+.msg-bot{background:rgba(0,212,255,.08);border:1px solid rgba(0,212,255,.15);border-radius:0 10px 10px 10px;padding:.65rem .9rem;font-size:.85rem;line-height:1.5;align-self:flex-start;animation:msgIn .25s ease;}
+.msg-user{background:linear-gradient(135deg,rgba(0,212,255,.2),rgba(178,0,255,.15));border:1px solid rgba(0,212,255,.2);border-radius:10px 0 10px 10px;padding:.65rem .9rem;font-size:.85rem;align-self:flex-end;animation:msgIn .25s ease;}
+@keyframes msgIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+.typing{display:flex;gap:4px;align-items:center;padding:.65rem .9rem;background:rgba(0,212,255,.08);border-radius:0 10px 10px 10px;align-self:flex-start;}
+.typing span{width:7px;height:7px;border-radius:50%;background:var(--neon-blue);animation:typingDot 1.2s infinite;}
+.typing span:nth-child(2){animation-delay:.2s;}.typing span:nth-child(3){animation-delay:.4s;}
+@keyframes typingDot{0%,80%,100%{transform:scale(.8);opacity:.3;}40%{transform:scale(1);opacity:1;}}
+.chat-input-row{padding:.8rem;border-top:1px solid rgba(0,212,255,.1);display:flex;gap:.6rem;}
+.chat-input{flex:1;padding:.55rem .8rem;border-radius:6px;background:rgba(0,212,255,.06);border:1px solid rgba(0,212,255,.2);color:#e0f4ff;font-family:'Rajdhani',sans-serif;font-size:.9rem;outline:none;}
+.chat-input:focus{border-color:var(--neon-blue);}
+.chat-send{padding:.55rem .9rem;border-radius:6px;background:linear-gradient(135deg,var(--neon-blue),var(--neon-purple));border:none;color:#fff;cursor:pointer;font-size:.9rem;transition:all .25s;}
+.chat-send:hover{transform:scale(1.08);}
+
+@media(max-width:768px){.nav-links{display:none;}.nav-hamburger{display:flex;}.games-grid{grid-template-columns:1fr;}}
+
+/* ── WHATSAPP FLOAT BUTTON ── */
+#wa-float {
+  position: fixed; bottom: 6.5rem; right: 2rem; z-index: 2000;
+  width: 52px; height: 52px; border-radius: 50%;
+  background: linear-gradient(135deg, #25D366, #128C7E);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; text-decoration: none;
+  box-shadow: 0 4px 20px rgba(37,211,102,.5);
+  transition: all .35s cubic-bezier(.23,1,.32,1);
+  animation: waPulse 3s ease-in-out infinite;
+}
+#wa-float:hover {
+  transform: scale(1.15) translateY(-3px);
+  box-shadow: 0 8px 32px rgba(37,211,102,.7);
+}
+#wa-float svg { width: 28px; height: 28px; fill: #fff; }
+#wa-tooltip {
+  position: fixed; bottom: 7.8rem; right: 5.5rem; z-index: 2000;
+  background: rgba(0,10,25,.95); border: 1px solid rgba(37,211,102,.3);
+  color: #e0f4ff; font-family: 'Rajdhani', sans-serif; font-size: .82rem;
+  font-weight: 600; padding: .45rem 1rem; border-radius: 8px;
+  white-space: nowrap; pointer-events: none;
+  opacity: 0; transform: translateX(8px);
+  transition: all .3s cubic-bezier(.23,1,.32,1);
+  box-shadow: 0 4px 16px rgba(0,0,0,.4);
+}
+#wa-tooltip::after {
+  content: ''; position: absolute; right: -6px; top: 50%;
+  transform: translateY(-50%); border: 6px solid transparent;
+  border-left-color: rgba(37,211,102,.3); border-right: none;
+}
+#wa-float:hover + #wa-tooltip,
+#wa-float:focus + #wa-tooltip { opacity: 1; transform: translateX(0); }
+@keyframes waPulse {
+  0%,100% { box-shadow: 0 4px 20px rgba(37,211,102,.5); }
+  50% { box-shadow: 0 4px 35px rgba(37,211,102,.85), 0 0 0 8px rgba(37,211,102,.08); }
+}
+</style>
+</head>
+<body>
+<div id="cursor"></div>
+<div id="cursor-dot"></div>
+<canvas id="particle-canvas"></canvas>
+
+<nav id="main-nav">
+  <a href="index.html" class="nav-logo">⚡ NASSAA UTH HUB</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="games.html" class="active">Games</a></li>
+    <li><a href="booking.html">Book Now</a></li>
+    <li><a href="events.html">Events</a></li>
+    <li><a href="index.html#contact">Location</a></li>
+  </ul>
+  <div class="nav-right">
+    <a href="booking.html" class="nav-cta">BOOK SLOT</a>
+    <div class="nav-hamburger" onclick="toggleMobileNav()"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+
+<div class="mobile-nav" id="mobile-nav">
+  <a href="index.html">🏠 Home</a>
+  <a href="games.html">🎮 Games</a>
+  <a href="booking.html">📅 Book Now</a>
+  <a href="events.html">🎉 Events</a>
+  <a href="index.html#contact">📍 Location</a>
+</div>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <div style="max-width:1300px;margin:0 auto;">
+    <div class="page-hero-tag">🎮 GAME ZONE</div>
+    <h1 class="page-hero-title"><span class="grad-text">All Our</span><br>Experiences</h1>
+    <p class="page-hero-sub">From hyperrealistic VR to neon-lit bowling — every game is engineered to make your heart race.</p>
+    <div class="filter-tabs" id="filter-tabs">
+      <div class="filter-tab active" data-filter="all">ALL GAMES</div>
+      <div class="filter-tab" data-filter="vr">VR / SIM</div>
+      <div class="filter-tab" data-filter="physical">PHYSICAL</div>
+      <div class="filter-tab" data-filter="arcade">ARCADE</div>
+      <div class="filter-tab" data-filter="social">SOCIAL</div>
+    </div>
+  </div>
+</div>
+
+<div class="section-wrap">
+  <div class="games-grid" id="games-grid"></div>
+
+  <div class="cta-banner reveal">
+    <h2>Ready to Play?</h2>
+    <p>Book your slot in seconds. Pick your game, choose your time, and get your QR code instantly.</p>
+    <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+      <a href="booking.html" class="btn-primary">🎮 BOOK A SLOT NOW</a>
+      <a href="events.html" class="btn-secondary">VIEW TOURNAMENTS →</a>
+    </div>
+  </div>
+</div>
+
+<div class="neon-divider"></div>
+<footer>
+  <div class="footer-logo">⚡ NASSAA UTH HUB</div>
+  <div class="footer-links">
+    <a href="index.html">Home</a><a href="games.html">Games</a>
+    <a href="booking.html">Booking</a><a href="events.html">Events</a><a href="admin.html">Admin</a>
+  </div>
+  <div class="footer-copy">© 2025 Nassaa Uth Hub, Chennai.</div>
+</footer>
+
+<!-- CHATBOT -->
+
+<!-- WhatsApp Float Button -->
+<a id="wa-float" href="https://wa.me/919456789200?text=Hi%21%20I%20want%20to%20book%20a%20slot%20at%20Nassaa%20Uth%20Hub%20%F0%9F%8E%AE" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </svg>
+</a>
+<div id="wa-tooltip">💬 Chat on WhatsApp</div>
+
+<div id="chat-bubble" onclick="toggleChat()">🤖</div>
+<div id="chat-window">
+  <div class="chat-header"><div class="chat-avatar">⚡</div><div><div class="chat-title">NUH AI ASSISTANT</div><div class="chat-status">Online now</div></div></div>
+  <div id="chat-messages"><div class="msg msg-bot">Hey gamer! 👾 Ask me about any game, pricing, or how to book!</div></div>
+  <div class="chat-input-row">
+    <input class="chat-input" id="chat-in" placeholder="Ask me anything..." onkeydown="if(event.key==='Enter')sendChat()">
+    <button class="chat-send" onclick="sendChat()">➤</button>
+  </div>
+</div>
+
+<script>
+// CURSOR
+const cur=document.getElementById('cursor'),dot=document.getElementById('cursor-dot');
+let mx=0,my=0,cx=0,cy=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;dot.style.left=mx+'px';dot.style.top=my+'px';});
+setInterval(()=>{cx+=(mx-cx)*.15;cy+=(my-cy)*.15;cur.style.left=cx+'px';cur.style.top=cy+'px';},16);
+document.addEventListener('mouseover',e=>{if(e.target.closest('button,a,.game-card,.filter-tab')){cur.style.width='40px';cur.style.height='40px';cur.style.borderColor='var(--neon-purple)';}});
+document.addEventListener('mouseout',e=>{if(e.target.closest('button,a,.game-card,.filter-tab')){cur.style.width='20px';cur.style.height='20px';cur.style.borderColor='var(--neon-blue)';}});
+
+// PARTICLES
+const canvas=document.getElementById('particle-canvas'),ctx=canvas.getContext('2d');
+let W,H,particles=[];
+function resize(){W=canvas.width=window.innerWidth;H=canvas.height=window.innerHeight;}
+resize();window.addEventListener('resize',resize);
+class Particle{constructor(){this.reset();}reset(){this.x=Math.random()*W;this.y=Math.random()*H;this.vx=(Math.random()-.5)*.4;this.vy=(Math.random()-.5)*.4;this.r=Math.random()*1.8+.4;const hues=['0,212,255','178,0,255','255,0,153'];this.color=hues[Math.floor(Math.random()*hues.length)];this.alpha=Math.random()*.5+.1;}update(mx,my){const dx=this.x-mx,dy=this.y-my,d=Math.sqrt(dx*dx+dy*dy);if(d<120){const f=.5/d;this.vx+=dx*f;this.vy+=dy*f;}this.x+=this.vx;this.y+=this.vy;this.vx*=.98;this.vy*=.98;if(this.x<0||this.x>W||this.y<0||this.y>H)this.reset();}draw(){ctx.beginPath();ctx.arc(this.x,this.y,this.r,0,Math.PI*2);ctx.fillStyle=`rgba(${this.color},${this.alpha})`;ctx.fill();}}
+for(let i=0;i<120;i++)particles.push(new Particle());
+let pmx=W/2,pmy=H/2;
+document.addEventListener('mousemove',e=>{pmx=e.clientX;pmy=e.clientY;});
+(function anim(){ctx.clearRect(0,0,W,H);particles.forEach(p=>{p.update(pmx,pmy);p.draw();});for(let i=0;i<particles.length;i++){for(let j=i+1;j<particles.length;j++){const dx=particles[i].x-particles[j].x,dy=particles[i].y-particles[j].y,d=Math.sqrt(dx*dx+dy*dy);if(d<100){ctx.beginPath();ctx.moveTo(particles[i].x,particles[i].y);ctx.lineTo(particles[j].x,particles[j].y);ctx.strokeStyle=`rgba(0,212,255,${.08*(1-d/100)})`;ctx.lineWidth=.5;ctx.stroke();}}}requestAnimationFrame(anim);})();
+
+window.addEventListener('scroll',()=>{document.getElementById('main-nav').classList.toggle('scrolled',window.scrollY>50);});
+function toggleMobileNav(){document.getElementById('mobile-nav').classList.toggle('open');}
+
+// REVEAL
+const observer=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+// GAMES DATA
+const gamesData=[
+  {icon:'🎳',name:'BOWLING ARENA',desc:'12 premium auto-scoring lanes with neon lighting, real-time scoring, and party mode for groups of any size.',price:'₹250',unit:'/game',badge:'POPULAR',badgeClass:'',category:'physical',players:'1-6',duration:'30-45 min',age:'All ages'},
+  {icon:'🥽',name:'VR SHOWDOWN',desc:'Full-body VR immersion in 10+ battle worlds. Multiplayer support for up to 4 players in the same universe.',price:'₹350',unit:'/30min',badge:'HOT',badgeClass:'hot',category:'vr',players:'1-4',duration:'30 min',age:'12+'},
+  {icon:'🥊',name:'BOXING VR',desc:'Punch, dodge, and sweat in hyper-realistic VR boxing with AI opponents that adapt to your skill level.',price:'₹300',unit:'/30min',badge:'VR',badgeClass:'vr',category:'vr',players:'1-2',duration:'30 min',age:'14+'},
+  {icon:'🏎',name:'RACING SIM',desc:'Formula 1-grade cockpit with force feedback steering wheel, 3-screen setup, and 50+ real-world tracks.',price:'₹300',unit:'/30min',badge:'VR',badgeClass:'vr',category:'vr',players:'1-4',duration:'30 min',age:'16+'},
+  {icon:'🕹',name:'ARCADE ZONE',desc:'60+ classic and modern arcade games in one charged-up zone. Earn tickets and redeem at our prize counter.',price:'₹200',unit:'/hour',badge:'FUN',badgeClass:'',category:'arcade',players:'1+',duration:'Open',age:'All ages'},
+  {icon:'🎯',name:'LASER TAG',desc:'Multi-level arena laser combat for groups of 4–16 players. Compete in team battles with live scoring.',price:'₹400',unit:'/session',badge:'HOT',badgeClass:'hot',category:'physical',players:'4-16',duration:'20 min',age:'8+'},
+  {icon:'🎱',name:'POOL TABLES',desc:'Professional 9-ball and 8-ball tables in a premium setup. Coaching sessions available on weekends.',price:'₹150',unit:'/30min',badge:'CHILL',badgeClass:'',category:'social',players:'2-4',duration:'Open',age:'All ages'},
+  {icon:'🎤',name:'KARAOKE ROOM',desc:'Private soundproofed rooms for groups. 5000+ songs across all languages. Lighting and sound effects included.',price:'₹600',unit:'/hour',badge:'FUN',badgeClass:'',category:'social',players:'2-10',duration:'Min 1hr',age:'All ages'},
+  {icon:'🏓',name:'TABLE TENNIS',desc:'Olympic-grade tables in a dedicated zone. Round-robin tournaments held every Saturday.',price:'₹100',unit:'/30min',badge:'SPORT',badgeClass:'',category:'physical',players:'2-4',duration:'Open',age:'All ages'},
+  {icon:'🎭',name:'ESCAPE ROOM',desc:'3 unique themed escape rooms with 60-minute challenges. Solve puzzles, uncover clues, and break free.',price:'₹500',unit:'/session',badge:'NEW',badgeClass:'hot',category:'social',players:'2-8',duration:'60 min',age:'10+'},
+];
+
+const gg=document.getElementById('games-grid');
+let currentFilter='all';
+
+function renderGames(filter){
+  gg.innerHTML='';
+  gamesData.filter(g=>filter==='all'||g.category===filter).forEach((g,i)=>{
+    const div=document.createElement('div');
+    div.className=`game-card reveal`;
+    div.style.transitionDelay=`${i*.07}s`;
+    div.innerHTML=`
+      <span class="game-icon">${g.icon}</span>
+      <div class="game-name">${g.name}</div>
+      <div class="game-desc">${g.desc}</div>
+      <div class="game-meta">
+        <span class="game-meta-item">👥 ${g.players}</span>
+        <span class="game-meta-item">⏱ ${g.duration}</span>
+        <span class="game-meta-item">🎂 ${g.age}</span>
+      </div>
+      <div class="game-price-row">
+        <div class="game-price">${g.price}<span>${g.unit}</span></div>
+        <div class="game-badge ${g.badgeClass}">${g.badge}</div>
+      </div>
+      <a href="booking.html?game=${encodeURIComponent(g.name)}" class="game-book-btn">BOOK THIS GAME →</a>`;
+    gg.appendChild(div);
+    // observe for reveal
+    setTimeout(()=>observer.observe(div),50);
+    // 3D tilt
+    div.addEventListener('mousemove',e=>{
+      const r=div.getBoundingClientRect();
+      const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+      div.style.transform=`translateY(-14px) rotateX(${-y*12}deg) rotateY(${x*12}deg) scale(1.03)`;
+    });
+    div.addEventListener('mouseleave',()=>{div.style.transform='';});
+  });
+  // Trigger reveal for newly added elements
+  requestAnimationFrame(()=>{
+    document.querySelectorAll('.game-card.reveal').forEach(el=>observer.observe(el));
+  });
+}
+
+renderGames('all');
+
+document.getElementById('filter-tabs').addEventListener('click',e=>{
+  const tab=e.target.closest('.filter-tab');
+  if(!tab)return;
+  document.querySelectorAll('.filter-tab').forEach(t=>t.classList.remove('active'));
+  tab.classList.add('active');
+  currentFilter=tab.dataset.filter;
+  renderGames(currentFilter);
+});
+
+// CHATBOT
+function toggleChat(){const w=document.getElementById('chat-window');w.classList.toggle('open');}
+const chatReplies={'book':'Head to our Booking page to reserve your slot! 🎮','price':'Bowling: ₹250 · VR: ₹350/30min · Arcade: ₹200/hr · Laser Tag: ₹400','vr':'VR options: VR Showdown (₹350), Boxing VR (₹300), Racing Sim (₹300). All 30 min sessions. 🥽','bowling':'12 neon bowling lanes, ₹250/game. Walk-in or book ahead! 🎳','default':"I'd love to help! Try asking about specific games, pricing, or how to book. 🎮"};
+function sendChat(){
+  const inp=document.getElementById('chat-in'),msg=inp.value.trim();if(!msg)return;
+  const msgs=document.getElementById('chat-messages');
+  const u=document.createElement('div');u.className='msg msg-user';u.textContent=msg;msgs.appendChild(u);inp.value='';
+  const t=document.createElement('div');t.className='msg typing';t.innerHTML='<span></span><span></span><span></span>';msgs.appendChild(t);msgs.scrollTop=msgs.scrollHeight;
+  setTimeout(()=>{t.remove();const lower=msg.toLowerCase();let reply=chatReplies.default;for(const[k,v]of Object.entries(chatReplies)){if(lower.includes(k)){reply=v;break;}}const b=document.createElement('div');b.className='msg msg-bot';b.textContent=reply;msgs.appendChild(b);msgs.scrollTop=msgs.scrollHeight;},900);
+}
+</script>
+</body>
+</html>

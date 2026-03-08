@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Gaming events & tournaments at Nassaa Uth Hub, Chennai. Weekly competitions with prize pools. Register now!">
+<title>Events & Tournaments — Nassaa Uth Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Rajdhani:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+:root{--neon-blue:#00d4ff;--neon-purple:#b200ff;--neon-pink:#ff0099;--neon-green:#00ff88;--gold:#ffd700;--bg-deep:#030508;}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg-deep);color:#e0f4ff;font-family:'Rajdhani',sans-serif;overflow-x:hidden;cursor:none;}
+#cursor{position:fixed;width:20px;height:20px;border:2px solid var(--neon-blue);border-radius:50%;pointer-events:none;z-index:99999;transform:translate(-50%,-50%);transition:width .15s,height .15s,border-color .15s;mix-blend-mode:screen;}
+#cursor-dot{position:fixed;width:5px;height:5px;background:var(--neon-blue);border-radius:50%;pointer-events:none;z-index:99999;transform:translate(-50%,-50%);}
+#particle-canvas{position:fixed;inset:0;z-index:0;pointer-events:none;}
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;display:flex;align-items:center;justify-content:space-between;padding:1.1rem 4%;backdrop-filter:blur(20px);background:rgba(3,5,8,.85);border-bottom:1px solid rgba(0,212,255,.1);transition:all .4s;}
+nav.scrolled{padding:.8rem 4%;box-shadow:0 4px 40px rgba(0,0,0,.5);}
+.nav-logo{font-family:'Orbitron',monospace;font-weight:900;font-size:1.05rem;letter-spacing:.12em;background:linear-gradient(135deg,var(--neon-blue),var(--neon-purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;cursor:pointer;text-decoration:none;}
+.nav-links{display:flex;gap:2rem;list-style:none;}
+.nav-links a{font-family:'Rajdhani',sans-serif;font-weight:600;font-size:.88rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(224,244,255,.55);text-decoration:none;transition:color .3s;position:relative;padding-bottom:2px;}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:1px;background:var(--neon-blue);transition:width .3s;}
+.nav-links a:hover,.nav-links a.active{color:var(--neon-blue);}
+.nav-links a:hover::after,.nav-links a.active::after{width:100%;}
+.nav-right{display:flex;align-items:center;gap:1rem;}
+.nav-cta{padding:.5rem 1.4rem;border:1px solid var(--neon-blue);border-radius:4px;background:transparent;color:var(--neon-blue);font-family:'Orbitron',monospace;font-size:.72rem;font-weight:700;letter-spacing:.1em;cursor:pointer;transition:all .3s;text-decoration:none;display:inline-block;position:relative;overflow:hidden;}
+.nav-cta::before{content:'';position:absolute;inset:0;background:var(--neon-blue);transform:translateX(-105%);transition:transform .3s;z-index:-1;}
+.nav-cta:hover{color:#000;}.nav-cta:hover::before{transform:translateX(0);}
+.nav-hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;}
+.nav-hamburger span{width:24px;height:2px;background:var(--neon-blue);border-radius:2px;}
+.mobile-nav{display:none;position:fixed;top:64px;left:0;right:0;z-index:999;background:rgba(3,5,8,.97);backdrop-filter:blur(20px);border-bottom:1px solid rgba(0,212,255,.15);padding:1.5rem 6%;flex-direction:column;gap:1.2rem;}
+.mobile-nav.open{display:flex;}
+.mobile-nav a{font-family:'Rajdhani',sans-serif;font-weight:600;font-size:1.1rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(224,244,255,.7);text-decoration:none;padding:.5rem 0;border-bottom:1px solid rgba(0,212,255,.08);}
+
+/* PAGE HERO */
+.page-hero{padding:9rem 6% 5rem;background:radial-gradient(ellipse 70% 50% at 50% 30%,rgba(255,0,153,.12),transparent);position:relative;z-index:1;}
+.page-hero-wrap{max-width:1300px;margin:0 auto;}
+.page-hero-tag{display:inline-block;font-family:'Share Tech Mono',monospace;font-size:.75rem;letter-spacing:.35em;text-transform:uppercase;color:var(--neon-pink);border:1px solid rgba(255,0,153,.3);padding:.3rem .9rem;border-radius:2px;margin-bottom:1rem;}
+.page-hero-title{font-family:'Orbitron',monospace;font-weight:900;font-size:clamp(2.5rem,7vw,5.5rem);line-height:.95;margin-bottom:1rem;}
+.grad-text{background:linear-gradient(135deg,var(--neon-blue),var(--neon-purple),var(--neon-pink));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.page-hero-sub{color:rgba(200,230,255,.6);font-size:1.1rem;line-height:1.7;max-width:550px;}
+
+/* SECTION */
+.section-wrap{padding:2rem 6% 7rem;max-width:1300px;margin:0 auto;}
+.section-title{font-family:'Orbitron',monospace;font-weight:900;font-size:clamp(1.8rem,4vw,2.5rem);margin-bottom:1rem;}
+.section-tag{display:inline-block;font-family:'Share Tech Mono',monospace;font-size:.75rem;letter-spacing:.35em;text-transform:uppercase;color:var(--neon-blue);border:1px solid rgba(0,212,255,.3);padding:.3rem .9rem;border-radius:2px;margin-bottom:1rem;}
+
+/* FEATURED EVENT */
+.featured-event{border-radius:18px;overflow:hidden;border:1px solid rgba(255,215,0,.3);background:rgba(255,215,0,.04);margin-bottom:4rem;position:relative;}
+.featured-event::before{content:'FEATURED';position:absolute;top:1.2rem;right:1.2rem;z-index:2;font-family:'Orbitron',monospace;font-size:.7rem;letter-spacing:.15em;background:rgba(255,215,0,.12);color:var(--gold);border:1px solid rgba(255,215,0,.3);padding:.3rem .9rem;border-radius:2px;}
+.featured-banner{height:220px;display:flex;align-items:center;justify-content:center;font-size:6rem;background:linear-gradient(135deg,rgba(0,100,200,.4),rgba(178,0,255,.3),rgba(255,0,153,.2));position:relative;overflow:hidden;}
+.featured-banner::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(45deg,transparent,transparent 40px,rgba(0,212,255,.03) 40px,rgba(0,212,255,.03) 41px);}
+.featured-body{padding:2.5rem;display:grid;grid-template-columns:1fr auto;gap:2rem;align-items:center;}
+.featured-tag{font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;padding:.2rem .7rem;border-radius:2px;display:inline-block;margin-bottom:.8rem;background:rgba(255,215,0,.1);color:var(--gold);border:1px solid rgba(255,215,0,.3);}
+.featured-name{font-family:'Orbitron',monospace;font-size:1.8rem;font-weight:900;color:#fff;margin-bottom:.5rem;}
+.featured-meta{font-size:.9rem;color:rgba(200,230,255,.5);margin-bottom:1.5rem;line-height:1.8;}
+.featured-prizes{display:flex;gap:1.5rem;margin-bottom:1.5rem;}
+.prize{text-align:center;padding:.8rem 1.2rem;border-radius:8px;background:rgba(255,215,0,.06);border:1px solid rgba(255,215,0,.2);}
+.prize-amount{font-family:'Orbitron',monospace;font-size:1.2rem;font-weight:900;color:var(--gold);}
+.prize-label{font-size:.7rem;color:rgba(200,230,255,.4);letter-spacing:.1em;text-transform:uppercase;}
+
+/* COUNTDOWN */
+.countdown{display:flex;gap:1rem;margin-bottom:1.5rem;}
+.cd-unit{text-align:center;}
+.cd-num{font-family:'Orbitron',monospace;font-size:2rem;font-weight:900;background:linear-gradient(135deg,var(--neon-pink),var(--neon-purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;display:block;}
+.cd-label{font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(200,230,255,.3);}
+.cd-sep{font-family:'Orbitron',monospace;font-size:2rem;color:rgba(255,0,153,.3);align-self:flex-start;margin-top:.1rem;}
+
+/* EVENTS GRID */
+.events-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1.5rem;margin-bottom:3rem;}
+.event-card{border-radius:14px;overflow:hidden;border:1px solid rgba(255,0,153,.18);background:rgba(255,0,153,.03);transition:all .4s cubic-bezier(.23,1,.32,1);cursor:pointer;position:relative;}
+.event-card:hover{transform:translateY(-10px) scale(1.02);box-shadow:0 24px 60px rgba(255,0,153,.15),0 0 40px rgba(178,0,255,.1);border-color:rgba(255,0,153,.5);}
+.event-banner{height:140px;display:flex;align-items:center;justify-content:center;font-size:4rem;position:relative;overflow:hidden;}
+.event-banner.b1{background:linear-gradient(135deg,rgba(0,100,200,.35),rgba(178,0,255,.25));}
+.event-banner.b2{background:linear-gradient(135deg,rgba(255,0,153,.25),rgba(178,0,255,.25));}
+.event-banner.b3{background:linear-gradient(135deg,rgba(0,255,136,.15),rgba(0,212,255,.25));}
+.event-banner.b4{background:linear-gradient(135deg,rgba(255,215,0,.15),rgba(255,0,153,.2));}
+.event-banner.b5{background:linear-gradient(135deg,rgba(178,0,255,.25),rgba(0,212,255,.2));}
+.event-body{padding:1.5rem;}
+.event-tag{font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;padding:.2rem .7rem;border-radius:2px;display:inline-block;margin-bottom:.8rem;background:rgba(255,0,153,.12);color:var(--neon-pink);border:1px solid rgba(255,0,153,.3);}
+.event-name{font-family:'Orbitron',monospace;font-size:1.05rem;font-weight:700;color:#fff;margin-bottom:.5rem;}
+.event-meta{font-size:.85rem;color:rgba(200,230,255,.5);margin-bottom:1rem;line-height:1.7;}
+.event-prize{font-family:'Orbitron',monospace;font-size:1rem;font-weight:700;color:var(--gold);margin-bottom:1.2rem;}
+
+/* PAST WINNERS */
+.winners-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1.2rem;}
+.winner-card{padding:1.5rem;border-radius:12px;border:1px solid rgba(255,215,0,.15);background:rgba(255,215,0,.04);transition:all .3s;display:flex;align-items:center;gap:1.2rem;}
+.winner-card:hover{border-color:rgba(255,215,0,.35);background:rgba(255,215,0,.08);transform:translateY(-4px);}
+.winner-place{font-family:'Orbitron',monospace;font-size:2rem;}
+.winner-info h4{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:1.05rem;color:#fff;}
+.winner-info p{font-size:.82rem;color:rgba(200,230,255,.4);}
+.winner-prize{font-family:'Orbitron',monospace;font-size:.9rem;color:var(--gold);}
+
+/* BUTTONS */
+.btn-primary{padding:.85rem 2.5rem;border-radius:4px;background:linear-gradient(135deg,var(--neon-blue),var(--neon-purple));color:#fff;font-family:'Orbitron',monospace;font-size:.78rem;font-weight:700;letter-spacing:.12em;border:none;cursor:pointer;transition:all .35s;text-decoration:none;display:inline-block;}
+.btn-primary:hover{transform:translateY(-4px) scale(1.04);box-shadow:0 12px 40px rgba(0,212,255,.5);}
+.btn-pink{padding:.85rem 2.5rem;border-radius:4px;background:linear-gradient(135deg,var(--neon-pink),var(--neon-purple));color:#fff;font-family:'Orbitron',monospace;font-size:.78rem;font-weight:700;letter-spacing:.12em;border:none;cursor:pointer;transition:all .35s;text-decoration:none;display:inline-block;}
+.btn-pink:hover{transform:translateY(-4px);box-shadow:0 12px 40px rgba(255,0,153,.4);}
+.btn-secondary{padding:.75rem 1.8rem;border-radius:4px;border:1px solid rgba(0,212,255,.4);background:rgba(0,212,255,.05);color:var(--neon-blue);font-family:'Orbitron',monospace;font-size:.76rem;font-weight:700;letter-spacing:.1em;cursor:pointer;transition:all .3s;text-decoration:none;display:inline-block;}
+.btn-secondary:hover{background:rgba(0,212,255,.15);transform:translateY(-3px);}
+
+.neon-divider{width:100%;height:1px;background:linear-gradient(90deg,transparent,var(--neon-blue),var(--neon-purple),var(--neon-pink),transparent);opacity:.3;}
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .8s cubic-bezier(.4,0,.2,1),transform .8s cubic-bezier(.4,0,.2,1);}
+.reveal.visible{opacity:1;transform:translateY(0);}
+footer{padding:2.5rem 6%;border-top:1px solid rgba(0,212,255,.1);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;background:rgba(0,0,0,.4);}
+.footer-logo{font-family:'Orbitron',monospace;font-weight:900;font-size:.95rem;background:linear-gradient(135deg,var(--neon-blue),var(--neon-purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.footer-copy{font-size:.8rem;color:rgba(200,230,255,.25);}
+.footer-links{display:flex;gap:1.5rem;}
+.footer-links a{font-size:.78rem;color:rgba(200,230,255,.3);text-decoration:none;transition:color .3s;}
+.footer-links a:hover{color:var(--neon-blue);}
+
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:3000;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(8px);opacity:0;pointer-events:none;transition:opacity .3s;}
+.modal-overlay.open{opacity:1;pointer-events:all;}
+.modal{background:rgba(3,8,20,.98);border:1px solid rgba(0,212,255,.25);border-radius:18px;padding:2.5rem;max-width:480px;width:90%;position:relative;transform:scale(.9);transition:transform .3s;}
+.modal-overlay.open .modal{transform:scale(1);}
+.modal-close{position:absolute;top:1.2rem;right:1.2rem;background:none;border:none;color:rgba(200,230,255,.5);font-size:1.4rem;cursor:pointer;transition:color .3s;}
+.modal-close:hover{color:#fff;}
+.modal-title{font-family:'Orbitron',monospace;font-size:1.3rem;font-weight:900;color:#fff;margin-bottom:1rem;}
+.modal-form{display:flex;flex-direction:column;gap:1rem;}
+.modal-input{padding:.8rem 1rem;border-radius:8px;background:rgba(0,212,255,.06);border:1px solid rgba(0,212,255,.2);color:#e0f4ff;font-family:'Rajdhani',sans-serif;font-size:1rem;outline:none;transition:all .3s;}
+.modal-input:focus{border-color:var(--neon-blue);box-shadow:0 0 0 3px rgba(0,212,255,.1);}
+
+/* CHATBOT */
+#chat-bubble{position:fixed;bottom:2rem;right:2rem;z-index:2000;width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,var(--neon-blue),var(--neon-purple));display:flex;align-items:center;justify-content:center;font-size:1.4rem;cursor:pointer;animation:chatPulse 3s ease-in-out infinite;transition:transform .3s;}
+@keyframes chatPulse{0%,100%{box-shadow:0 0 30px rgba(0,212,255,.5);}50%{box-shadow:0 0 50px rgba(178,0,255,.6);}}
+#chat-bubble:hover{transform:scale(1.12);}
+#chat-window{position:fixed;bottom:5.5rem;right:2rem;z-index:2000;width:320px;border-radius:16px;background:rgba(3,8,20,.97);border:1px solid rgba(0,212,255,.25);backdrop-filter:blur(20px);display:none;flex-direction:column;overflow:hidden;}
+#chat-window.open{display:flex;animation:chatOpen .3s;}
+@keyframes chatOpen{from{opacity:0;transform:scale(.85) translateY(20px);}to{opacity:1;transform:scale(1) translateY(0);}}
+.chat-header{padding:1rem 1.2rem;border-bottom:1px solid rgba(0,212,255,.1);display:flex;align-items:center;gap:.8rem;}
+.chat-avatar{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--neon-blue),var(--neon-purple));display:flex;align-items:center;justify-content:center;}
+.chat-title{font-family:'Orbitron',monospace;font-size:.8rem;font-weight:700;color:#fff;}
+.chat-status{font-size:.7rem;color:var(--neon-green);}
+#chat-messages{flex:1;padding:1rem;overflow-y:auto;max-height:260px;display:flex;flex-direction:column;gap:.8rem;}
+.msg{max-width:85%;}
+.msg-bot{background:rgba(0,212,255,.08);border:1px solid rgba(0,212,255,.15);border-radius:0 10px 10px 10px;padding:.65rem .9rem;font-size:.85rem;align-self:flex-start;}
+.msg-user{background:linear-gradient(135deg,rgba(0,212,255,.2),rgba(178,0,255,.15));border-radius:10px 0 10px 10px;padding:.65rem .9rem;font-size:.85rem;align-self:flex-end;}
+.typing{display:flex;gap:4px;align-items:center;padding:.65rem .9rem;background:rgba(0,212,255,.08);border-radius:0 10px 10px 10px;align-self:flex-start;}
+.typing span{width:7px;height:7px;border-radius:50%;background:var(--neon-blue);animation:td 1.2s infinite;}
+.typing span:nth-child(2){animation-delay:.2s;}.typing span:nth-child(3){animation-delay:.4s;}
+@keyframes td{0%,80%,100%{transform:scale(.8);opacity:.3;}40%{transform:scale(1);opacity:1;}}
+.chat-input-row{padding:.8rem;border-top:1px solid rgba(0,212,255,.1);display:flex;gap:.6rem;}
+.chat-input{flex:1;padding:.55rem .8rem;border-radius:6px;background:rgba(0,212,255,.06);border:1px solid rgba(0,212,255,.2);color:#e0f4ff;font-family:'Rajdhani',sans-serif;font-size:.9rem;outline:none;}
+.chat-send{padding:.55rem .9rem;border-radius:6px;background:linear-gradient(135deg,var(--neon-blue),var(--neon-purple));border:none;color:#fff;cursor:pointer;}
+
+@media(max-width:768px){.nav-links{display:none;}.nav-hamburger{display:flex;}.featured-body{grid-template-columns:1fr;}.featured-prizes{flex-wrap:wrap;}}
+
+/* ── WHATSAPP FLOAT BUTTON ── */
+#wa-float {
+  position: fixed; bottom: 6.5rem; right: 2rem; z-index: 2000;
+  width: 52px; height: 52px; border-radius: 50%;
+  background: linear-gradient(135deg, #25D366, #128C7E);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; text-decoration: none;
+  box-shadow: 0 4px 20px rgba(37,211,102,.5);
+  transition: all .35s cubic-bezier(.23,1,.32,1);
+  animation: waPulse 3s ease-in-out infinite;
+}
+#wa-float:hover {
+  transform: scale(1.15) translateY(-3px);
+  box-shadow: 0 8px 32px rgba(37,211,102,.7);
+}
+#wa-float svg { width: 28px; height: 28px; fill: #fff; }
+#wa-tooltip {
+  position: fixed; bottom: 7.8rem; right: 5.5rem; z-index: 2000;
+  background: rgba(0,10,25,.95); border: 1px solid rgba(37,211,102,.3);
+  color: #e0f4ff; font-family: 'Rajdhani', sans-serif; font-size: .82rem;
+  font-weight: 600; padding: .45rem 1rem; border-radius: 8px;
+  white-space: nowrap; pointer-events: none;
+  opacity: 0; transform: translateX(8px);
+  transition: all .3s cubic-bezier(.23,1,.32,1);
+  box-shadow: 0 4px 16px rgba(0,0,0,.4);
+}
+#wa-tooltip::after {
+  content: ''; position: absolute; right: -6px; top: 50%;
+  transform: translateY(-50%); border: 6px solid transparent;
+  border-left-color: rgba(37,211,102,.3); border-right: none;
+}
+#wa-float:hover + #wa-tooltip,
+#wa-float:focus + #wa-tooltip { opacity: 1; transform: translateX(0); }
+@keyframes waPulse {
+  0%,100% { box-shadow: 0 4px 20px rgba(37,211,102,.5); }
+  50% { box-shadow: 0 4px 35px rgba(37,211,102,.85), 0 0 0 8px rgba(37,211,102,.08); }
+}
+</style>
+</head>
+<body>
+<div id="cursor"></div>
+<div id="cursor-dot"></div>
+<canvas id="particle-canvas"></canvas>
+
+<nav id="main-nav">
+  <a href="index.html" class="nav-logo">⚡ NASSAA UTH HUB</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="games.html">Games</a></li>
+    <li><a href="booking.html">Book Now</a></li>
+    <li><a href="events.html" class="active">Events</a></li>
+    <li><a href="index.html#contact">Location</a></li>
+  </ul>
+  <div class="nav-right">
+    <a href="booking.html" class="nav-cta">BOOK SLOT</a>
+    <div class="nav-hamburger" onclick="toggleMobileNav()"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+<div class="mobile-nav" id="mobile-nav">
+  <a href="index.html">🏠 Home</a><a href="games.html">🎮 Games</a>
+  <a href="booking.html">📅 Book Now</a><a href="events.html">🎉 Events</a>
+</div>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <div class="page-hero-wrap">
+    <div class="page-hero-tag">🎉 EVENTS & TOURNAMENTS</div>
+    <h1 class="page-hero-title"><span class="grad-text">Compete.</span><br>Win. Legendary.</h1>
+    <p class="page-hero-sub">Epic weekly events. Real prize pools. Join the best gamers in Chennai and climb to legendary status.</p>
+  </div>
+</div>
+
+<div class="section-wrap">
+  <!-- FEATURED EVENT -->
+  <div class="section-tag">🏆 FEATURED EVENT</div>
+  <div class="featured-event reveal" id="featured-event"></div>
+
+  <!-- UPCOMING EVENTS -->
+  <div class="section-tag" style="margin-top:3rem;">📅 UPCOMING EVENTS</div>
+  <h2 class="section-title reveal"><span class="grad-text">Don't Miss</span> These</h2>
+  <div class="events-grid" id="events-grid"></div>
+
+  <!-- PAST WINNERS -->
+  <div class="section-tag">🥇 PAST CHAMPIONS</div>
+  <h2 class="section-title reveal"><span class="grad-text">Hall of</span> Fame</h2>
+  <div class="winners-grid" id="winners-grid"></div>
+</div>
+
+<!-- REGISTER MODAL -->
+<div class="modal-overlay" id="reg-modal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-title" id="modal-event-name">REGISTER FOR EVENT</div>
+    <p style="color:rgba(200,230,255,.5);font-size:.9rem;margin-bottom:1.5rem;">Fill in your details to register. Confirmation will be sent to your phone.</p>
+    <div class="modal-form">
+      <input class="modal-input" placeholder="Your Name" id="reg-name">
+      <input class="modal-input" type="tel" placeholder="Phone Number" id="reg-phone">
+      <input class="modal-input" type="email" placeholder="Email Address" id="reg-email">
+      <select class="modal-input" id="reg-team">
+        <option>Solo Entry</option>
+        <option>Team of 2</option>
+        <option>Team of 4</option>
+        <option>Team of 6</option>
+      </select>
+      <button class="btn-pink" onclick="submitReg()" style="width:100%">🏆 REGISTER NOW</button>
+    </div>
+  </div>
+</div>
+
+<div class="neon-divider"></div>
+<footer>
+  <div class="footer-logo">⚡ NASSAA UTH HUB</div>
+  <div class="footer-links">
+    <a href="index.html">Home</a><a href="games.html">Games</a>
+    <a href="booking.html">Booking</a><a href="events.html">Events</a>
+  </div>
+  <div class="footer-copy">© 2025 Nassaa Uth Hub, Chennai.</div>
+</footer>
+
+<!-- CHATBOT -->
+
+<!-- WhatsApp Float Button -->
+<a id="wa-float" href="https://wa.me/919456789200?text=Hi%21%20I%20want%20to%20book%20a%20slot%20at%20Nassaa%20Uth%20Hub%20%F0%9F%8E%AE" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </svg>
+</a>
+<div id="wa-tooltip">💬 Chat on WhatsApp</div>
+
+<div id="chat-bubble" onclick="toggleChat()">🤖</div>
+<div id="chat-window">
+  <div class="chat-header"><div class="chat-avatar">⚡</div><div><div class="chat-title">NUH AI ASSISTANT</div><div class="chat-status">Online</div></div></div>
+  <div id="chat-messages"><div class="msg msg-bot">Hey! 🎉 Ask me about upcoming events, prize pools, or how to register!</div></div>
+  <div class="chat-input-row">
+    <input class="chat-input" id="chat-in" placeholder="Ask about events..." onkeydown="if(event.key==='Enter')sendChat()">
+    <button class="chat-send" onclick="sendChat()">➤</button>
+  </div>
+</div>
+
+<script>
+const cur=document.getElementById('cursor'),dot=document.getElementById('cursor-dot');
+let mx=0,my=0,cx=0,cy=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;dot.style.left=mx+'px';dot.style.top=my+'px';});
+setInterval(()=>{cx+=(mx-cx)*.15;cy+=(my-cy)*.15;cur.style.left=cx+'px';cur.style.top=cy+'px';},16);
+document.addEventListener('mouseover',e=>{if(e.target.closest('button,a,.event-card')){cur.style.width='40px';cur.style.height='40px';cur.style.borderColor='var(--neon-purple)';}});
+document.addEventListener('mouseout',e=>{if(e.target.closest('button,a,.event-card')){cur.style.width='20px';cur.style.height='20px';cur.style.borderColor='var(--neon-blue)';}});
+
+const canvas=document.getElementById('particle-canvas'),ctx=canvas.getContext('2d');
+let W,H,particles=[];
+function resize(){W=canvas.width=window.innerWidth;H=canvas.height=window.innerHeight;}
+resize();window.addEventListener('resize',resize);
+class Particle{constructor(){this.reset();}reset(){this.x=Math.random()*W;this.y=Math.random()*H;this.vx=(Math.random()-.5)*.4;this.vy=(Math.random()-.5)*.4;this.r=Math.random()*1.8+.4;const hues=['0,212,255','178,0,255','255,0,153'];this.color=hues[Math.floor(Math.random()*hues.length)];this.alpha=Math.random()*.4+.1;}update(mx,my){const dx=this.x-mx,dy=this.y-my,d=Math.sqrt(dx*dx+dy*dy);if(d<120){const f=.5/d;this.vx+=dx*f;this.vy+=dy*f;}this.x+=this.vx;this.y+=this.vy;this.vx*=.98;this.vy*=.98;if(this.x<0||this.x>W||this.y<0||this.y>H)this.reset();}draw(){ctx.beginPath();ctx.arc(this.x,this.y,this.r,0,Math.PI*2);ctx.fillStyle=`rgba(${this.color},${this.alpha})`;ctx.fill();}}
+for(let i=0;i<120;i++)particles.push(new Particle());
+let pmx=W/2,pmy=H/2;
+document.addEventListener('mousemove',e=>{pmx=e.clientX;pmy=e.clientY;});
+(function anim(){ctx.clearRect(0,0,W,H);particles.forEach(p=>{p.update(pmx,pmy);p.draw();});requestAnimationFrame(anim);})();
+
+window.addEventListener('scroll',()=>{document.getElementById('main-nav').classList.toggle('scrolled',window.scrollY>50);});
+function toggleMobileNav(){document.getElementById('mobile-nav').classList.toggle('open');}
+
+const observer=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+// COUNTDOWN ENGINE
+function startCountdown(target,el){
+  setInterval(()=>{
+    const diff=target-Date.now();
+    if(diff<0)return;
+    const d=Math.floor(diff/86400000),h=Math.floor((diff%86400000)/3600000),m=Math.floor((diff%3600000)/60000),s=Math.floor((diff%60000)/1000);
+    el.querySelector('[data-days]').textContent=String(d).padStart(2,'0');
+    el.querySelector('[data-hrs]').textContent=String(h).padStart(2,'0');
+    el.querySelector('[data-min]').textContent=String(m).padStart(2,'0');
+    el.querySelector('[data-sec]').textContent=String(s).padStart(2,'0');
+  },1000);
+}
+
+// FEATURED EVENT
+const featEl=document.getElementById('featured-event');
+const featTarget=new Date(Date.now()+8*86400000);
+featEl.innerHTML=`
+  <div class="featured-banner">🏆</div>
+  <div class="featured-body">
+    <div>
+      <div class="featured-tag">GRAND TOURNAMENT</div>
+      <div class="featured-name">NASSAA BOWLING CHAMPIONSHIP 2025</div>
+      <div class="featured-meta">📅 March 22, 2025 · 10AM – 6PM &nbsp;|&nbsp; 📍 All 12 Bowling Lanes &nbsp;|&nbsp; 👥 Open to All</div>
+      <div class="featured-prizes">
+        <div class="prize"><div class="prize-amount">₹25,000</div><div class="prize-label">🥇 1st Place</div></div>
+        <div class="prize"><div class="prize-amount">₹12,000</div><div class="prize-label">🥈 2nd Place</div></div>
+        <div class="prize"><div class="prize-amount">₹6,000</div><div class="prize-label">🥉 3rd Place</div></div>
+      </div>
+      <button class="btn-pink" onclick="openModal('BOWLING CHAMPIONSHIP 2025')">🏆 REGISTER NOW →</button>
+    </div>
+    <div>
+      <p style="font-family:'Share Tech Mono',monospace;font-size:.75rem;color:rgba(200,230,255,.4);letter-spacing:.15em;margin-bottom:.8rem;">EVENT STARTS IN</p>
+      <div class="countdown" id="feat-cd">
+        <div class="cd-unit"><span class="cd-num" data-days>00</span><div class="cd-label">Days</div></div>
+        <div class="cd-sep">:</div>
+        <div class="cd-unit"><span class="cd-num" data-hrs>00</span><div class="cd-label">Hrs</div></div>
+        <div class="cd-sep">:</div>
+        <div class="cd-unit"><span class="cd-num" data-min>00</span><div class="cd-label">Min</div></div>
+        <div class="cd-sep">:</div>
+        <div class="cd-unit"><span class="cd-num" data-sec>00</span><div class="cd-label">Sec</div></div>
+      </div>
+      <p style="font-size:.85rem;color:rgba(200,230,255,.4);margin-top:1rem;">Spots Remaining: <strong style="color:var(--neon-pink)">7 of 32</strong></p>
+    </div>
+  </div>`;
+startCountdown(featTarget,document.getElementById('feat-cd'));
+
+// UPCOMING EVENTS
+const eventsData=[
+  {banner:'b2',icon:'🥽',tag:'SPECIAL EVENT',name:'VR MARATHON NIGHT',meta:'📅 March 29 · 8PM - 2AM',prize:'₹15,000 Prize Pool',target:new Date(Date.now()+15*86400000)},
+  {banner:'b3',icon:'🎮',tag:'ARCADE BATTLE',name:'RETRO ARCADE WARS',meta:'📅 April 5 · 2PM - 9PM',prize:'₹8,000 Prize Pool',target:null},
+  {banner:'b4',icon:'🎯',tag:'TEAM BATTLE',name:'LASER TAG CHAMPIONSHIP',meta:'📅 April 12 · 4PM - 9PM',prize:'₹12,000 Prize Pool',target:new Date(Date.now()+29*86400000)},
+  {banner:'b5',icon:'🏎',tag:'RACING SIM',name:'FORMULA NUH GRAND PRIX',meta:'📅 April 19 · 1PM - 7PM',prize:'₹10,000 Prize Pool',target:null},
+  {banner:'b1',icon:'🥊',tag:'VR SPORT',name:'BOXING VR ROYALE',meta:'📅 April 26 · 3PM - 8PM',prize:'₹8,000 Prize Pool',target:null},
+];
+const eg=document.getElementById('events-grid');
+eventsData.forEach((ev,i)=>{
+  const div=document.createElement('div');div.className='event-card reveal';div.style.transitionDelay=`${i*.1}s`;
+  const cdId='evcd-'+i;
+  div.innerHTML=`
+    <div class="event-banner ${ev.banner}">${ev.icon}</div>
+    <div class="event-body">
+      <div class="event-tag">${ev.tag}</div>
+      <div class="event-name">${ev.name}</div>
+      <div class="event-meta">${ev.meta}</div>
+      <div class="event-prize">${ev.prize}</div>
+      ${ev.target?`<div class="countdown" id="${cdId}" style="margin-bottom:1rem;font-size:.8rem;">
+        <div class="cd-unit"><span class="cd-num" data-days style="font-size:1.3rem">00</span><div class="cd-label">D</div></div>
+        <div class="cd-sep" style="font-size:1.3rem">:</div>
+        <div class="cd-unit"><span class="cd-num" data-hrs style="font-size:1.3rem">00</span><div class="cd-label">H</div></div>
+        <div class="cd-sep" style="font-size:1.3rem">:</div>
+        <div class="cd-unit"><span class="cd-num" data-min style="font-size:1.3rem">00</span><div class="cd-label">M</div></div>
+      </div>`:''}
+      <button class="btn-secondary" style="font-size:.72rem;padding:.55rem 1.2rem" onclick="openModal('${ev.name}')">REGISTER NOW →</button>
+    </div>`;
+  eg.appendChild(div);observer.observe(div);
+  if(ev.target)startCountdown(ev.target,div.querySelector(`#${cdId}`));
+});
+
+// PAST WINNERS
+const winners=[
+  {place:'🥇',name:'Arjun_X99',event:'Bowling Champ 2024',prize:'₹20,000'},
+  {place:'🥈',name:'StrikeQueen',event:'VR Marathon 2024',prize:'₹10,000'},
+  {place:'🥉',name:'PixelKing_CN',event:'Arcade Wars 2024',prize:'₹5,000'},
+  {place:'🏆',name:'NeonRacer22',event:'Racing GP 2024',prize:'₹8,000'},
+  {place:'🎯',name:'Vikram_FPS',event:'Laser Tag 2024',prize:'₹6,000'},
+  {place:'🥊',name:'BoxerMania',event:'Boxing VR 2024',prize:'₹5,000'},
+];
+const wg=document.getElementById('winners-grid');
+winners.forEach((w,i)=>{
+  const d=document.createElement('div');d.className='winner-card reveal';d.style.transitionDelay=`${i*.08}s`;
+  d.innerHTML=`<div class="winner-place">${w.place}</div><div class="winner-info"><h4>${w.name}</h4><p>${w.event}</p><div class="winner-prize">${w.prize}</div></div>`;
+  wg.appendChild(d);observer.observe(d);
+});
+
+// MODAL
+let currentEvent='';
+function openModal(name){currentEvent=name;document.getElementById('modal-event-name').textContent='REGISTER: '+name;document.getElementById('reg-modal').classList.add('open');}
+function closeModal(){document.getElementById('reg-modal').classList.remove('open');}
+document.getElementById('reg-modal').addEventListener('click',e=>{if(e.target===document.getElementById('reg-modal'))closeModal();});
+function submitReg(){
+  const name=document.getElementById('reg-name').value.trim();
+  const phone=document.getElementById('reg-phone').value.trim();
+  if(!name||!phone){alert('Please fill in your name and phone number!');return;}
+  closeModal();
+  // Show success toast
+  const toast=document.createElement('div');
+  toast.style.cssText='position:fixed;bottom:2rem;left:50%;transform:translateX(-50%);background:rgba(0,255,136,.1);border:1px solid rgba(0,255,136,.3);border-radius:10px;padding:1rem 2rem;font-family:Orbitron,monospace;font-size:.85rem;color:#00ff88;z-index:9999;animation:fadeUp .4s ease;';
+  toast.textContent=`🎉 ${name}, you're registered for ${currentEvent}!`;
+  document.body.appendChild(toast);
+  setTimeout(()=>toast.remove(),4000);
+}
+
+// CHATBOT
+function toggleChat(){const w=document.getElementById('chat-window');w.classList.toggle('open');}
+const chatReplies={'register':'Click REGISTER NOW on any event card to sign up! 🏆','prize':'Our featured tournament has a ₹25,000 prize pool! Other events range from ₹8,000-₹15,000.','event':'We host weekly events — bowling, VR, arcade, laser tag, and racing sims! 🎮','default':"Ask me about events, prizes, or how to register! 🎉"};
+function sendChat(){
+  const inp=document.getElementById('chat-in'),msg=inp.value.trim();if(!msg)return;
+  const msgs=document.getElementById('chat-messages');
+  const u=document.createElement('div');u.className='msg msg-user';u.textContent=msg;msgs.appendChild(u);inp.value='';
+  const t=document.createElement('div');t.className='msg typing';t.innerHTML='<span></span><span></span><span></span>';msgs.appendChild(t);msgs.scrollTop=msgs.scrollHeight;
+  setTimeout(()=>{t.remove();const lower=msg.toLowerCase();let reply=chatReplies.default;for(const[k,v]of Object.entries(chatReplies)){if(lower.includes(k)){reply=v;break;}}const b=document.createElement('div');b.className='msg msg-bot';b.textContent=reply;msgs.appendChild(b);msgs.scrollTop=msgs.scrollHeight;},900);
+}
+</script>
+</body>
+</html>
